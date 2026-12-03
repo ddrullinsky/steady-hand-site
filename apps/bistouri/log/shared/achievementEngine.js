@@ -39,6 +39,7 @@ export function programSpecialty(config) {
   const procs = config?.procedures ?? [];
   if (procs.some((p) => p.name.startsWith('CABGx'))) return 'cardiac';
   if (procs.some((p) => p.name === 'EVAR')) return 'vascular';
+  if (procs.some((p) => p.name === 'Cholecystectomy')) return 'general-surgery';
   return null;
 }
 
@@ -292,6 +293,36 @@ export function residentAchievements(cases, config) {
     const hybrid = approach(/hybrid/i);
     if (hybrid) add('best-of-both-worlds', f.approachesUsed.has(hybrid));
     add('zone-defence', casesWith(procs(['REBOA'])) > 0);
+  }
+
+  // General surgery
+  if (ref.procedures.some((p) => p.name === 'Cholecystectomy')) {
+    const colonResections = procs(['Right hemicolectomy', 'Extended right hemicolectomy', 'Left hemicolectomy',
+      'Sigmoid colectomy', 'Hartmann procedure', 'Low anterior resection', 'Abdominoperineal resection',
+      'Total abdominal colectomy', 'Total proctocolectomy with IPAA']);
+    const minimallyInvasive = new Set(ref.approaches.filter((a) => /laparo|robot/i.test(a.name)).map((a) => a.id));
+    count('critical-view', casesWith(procs(['Cholecystectomy', 'Subtotal cholecystectomy']), true), 1);
+    count('bowel-movement', casesWith(colonResections, true), 1);
+    count('whipped-into-shape', casesWith(procs(['Pancreaticoduodenectomy (Whipple)'])), 1);
+    count('damage-control', casesWith(procs(['Trauma laparotomy', 'Damage-control laparotomy'])), 1);
+    count('port-authority', cases.filter((c) => minimallyInvasive.has(c.approach_id)).length, 100);
+
+    count('vestigial', casesWith(procs(['Appendectomy', 'Pediatric appendectomy']), true), 1);
+    count('mesh-network', taskTotal(tasks(['Mesh placement and fixation'])), 1);
+    count('push-back', casesWith(procsInCategory('Hernia & abdominal wall')), 25);
+    count('sentinel-duty', casesWith(procs(['Sentinel lymph node biopsy'])) + taskTotal(tasks(['Sentinel node localization and retrieval'])), 1);
+    count('recurrent-theme', taskTotal(tasks(['Recurrent laryngeal nerve identification'])), 1);
+    count('four-of-a-kind', casesWith(procs(['Four-gland parathyroid exploration'])), 1);
+    count('scope-creep', casesWith(procsInCategory('Endoscopy')), 25);
+    count('cecum-ergo-sum', taskTotal(tasks(['Cecal intubation (colonoscopy)'])), 10);
+    count('bottom-line', casesWith(procsInCategory('Anorectal'), true), 1);
+    count('exit-strategy', casesWith(procs(['Stoma creation'])) + taskTotal(tasks(['Stoma maturation'])), 1);
+    count('portion-control', casesWith(procsInCategory('Bariatric')), 1);
+    count('six-metres', taskTotal(tasks(['Running the bowel'])), 10);
+    count('abscess-heart', casesWith(procs(['Abscess incision and drainage', 'Perianal abscess drainage', 'Breast abscess drainage'])), 10);
+    add('strategic-retreat', casesWith(procs(['Subtotal cholecystectomy'])) > 0);
+    add('pack-mentality', taskTotal(tasks(['Four-quadrant packing']))
+      + casesWith(procs(['Perihepatic packing/hepatorrhaphy', 'Preperitoneal pelvic packing'])) > 0);
   }
 
   // Program categories and targets
