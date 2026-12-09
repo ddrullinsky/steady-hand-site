@@ -140,7 +140,10 @@ export function targetCount(ref, t, cases) {
     return matching.filter((c) => c.procedure_ids.some((p) => procs.has(p))).length;
   }
   if (t.procedure_id) return matching.filter((c) => c.procedure_ids.includes(t.procedure_id)).length;
-  if (t.task_id) return matching.reduce((s, c) => s + c.tasks.filter((k) => k.task_id === t.task_id).reduce((a, k) => a + k.count, 0), 0);
+  if (t.task_id) {
+    const ids = new Set([t.task_id, ...(t.task_ids || [])]); // other tasks that also count
+    return matching.reduce((s, c) => s + c.tasks.filter((k) => ids.has(k.task_id)).reduce((a, k) => a + k.count, 0), 0);
+  }
   return 0;
 }
 

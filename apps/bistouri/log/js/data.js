@@ -278,7 +278,7 @@ export async function refreshReference(pid) {
     q('case_roles', 'id,name,sort_order'),
     q('attendings', 'id,name,sort_order'),
     q('program_fields', 'id,key,label,type,options,unit,min_value,max_value,required,sort_order', { byName: false }),
-    q('targets', 'id,category_id,procedure_id,task_id,role_id,target_count,label,sort_order', { byName: false }),
+    q('targets', 'id,category_id,procedure_id,task_id,task_ids,role_id,target_count,label,sort_order', { byName: false }),
   ]);
   const failed = [sites, categories, procedures, tasks, taskSections, approaches, roles, attendings, fields, targets].find((r) => r.error);
   if (failed) return; // offline or transient: keep the cached copy

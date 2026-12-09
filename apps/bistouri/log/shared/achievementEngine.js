@@ -66,7 +66,7 @@ function targetCount(t, cases, ref) {
     if (t.role_id && c.role_id !== t.role_id) continue;
     if (t.category_id) { if (c.procedureIds.some((p) => ref.categoryOf.get(p) === t.category_id)) n++; }
     else if (t.procedure_id) { if (c.procedureIds.includes(t.procedure_id)) n++; }
-    else if (t.task_id) { for (const k of c.tasks) if (k.task_id === t.task_id) n += k.count; }
+    else if (t.task_id) { for (const k of c.tasks) if (k.task_id === t.task_id || t.task_ids?.includes(k.task_id)) n += k.count; }
   }
   return n;
 }
