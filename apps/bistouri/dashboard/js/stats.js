@@ -88,7 +88,7 @@ export function targetKind(t) {
 export function targetSubject(t) {
   if (t.category_id) return categoryName(t.category_id) || 'Deleted category';
   if (t.procedure_id) return procedureName(t.procedure_id);
-  return taskName(t.task_id);
+  return [t.task_id, ...(t.task_ids || [])].map(taskName).join(' or ');
 }
 
 export function targetTitle(t) {
@@ -111,7 +111,7 @@ export function targetCount(t, cases) {
     if (t.category_id) { if (c.categoryIds.includes(t.category_id)) n++; }
     else if (t.procedure_id) { if (c.procedureIds.includes(t.procedure_id)) n++; }
     else if (t.task_id) {
-      for (const k of c.tasks) if (k.task_id === t.task_id) n += k.count;
+      for (const k of c.tasks) if (k.task_id === t.task_id || t.task_ids?.includes(k.task_id)) n += k.count;
     }
   }
   return n;
