@@ -1,7 +1,7 @@
 {
   "en": {
     "site": {
-      "practiceName": "Cardiac Surgery Patient Companion",
+      "practiceName": "Cardiac Surgery Companion",
       "doctorName": "",
       "tagline": "Cardiac surgery — a guide for you and your family",
       "intro": "This is your companion before, during, and after heart surgery. Everything here is written to help you feel prepared and calm.",
@@ -20,7 +20,7 @@
       "pinAction": "Bookmark this operation",
       "unpinAction": "Remove bookmark",
       "disclaimerTitle": "Before you begin",
-      "disclaimerBody": "This is an independent, third-party educational app. It is not affiliated with your hospital, your surgeon, or your care team, and nothing in it is medical advice.\n\nWhat your own care team tells you always comes first. If their instructions ever differ from anything you read here, follow your team — and call them with any questions about your care.\n\nFor anything that feels like an emergency, call your local emergency number right away.",
+      "disclaimerBody": "This app gives general information about heart surgery. It isn't run by your hospital or care team, and it doesn't replace their advice. Always follow your care team's instructions.",
       "disclaimerAck": "I understand",
       "disclaimerScreenNote": "Every recovery is different, and your care team's plan always comes first. This page describes what often happens — not what will happen to you.",
       "importantTitle": "Important information",
@@ -46,7 +46,17 @@
       "pinDateSave": "Save date",
       "pinDateSkip": "Not now",
       "getHelp": "When to get help",
-      "pinDropped": "You can bookmark up to three operations. To make room, this one was removed: {name}."
+      "pinDropped": "You can bookmark up to three operations. To make room, this one was removed: {name}.",
+      "privacyLink": "Privacy policy",
+      "privacyURL": "https://steadyhandsoftware.com/apps/patient-companion/privacy.html",
+      "sureTitle": "Are you sure?",
+      "clearDateBody": "This removes your surgery date and your place on My path.",
+      "resetList": "Reset list",
+      "resetListBody": "This unticks every item in this list.",
+      "pastDateTitle": "This date is in the past",
+      "pastDateBody": "If you have already had your surgery, keep it. If not, choose another date.",
+      "pastDateKeep": "Keep this date",
+      "pastDateChange": "Choose another date"
     },
     "chapters": {
       "what": "What it is",
@@ -68,7 +78,7 @@
           "Prepare meals for the first week home",
           "Set up a comfortable resting spot on the main floor",
           "Fill prescriptions for after surgery",
-          "Stop smoking — even a few days helps",
+          "Stop smoking, at least 4 weeks before if you can, ideally 8",
           "Follow your team's fasting instructions exactly",
           "Shower with the soap your team gave you",
           "Pack your hospital bag (see list)",
@@ -151,7 +161,7 @@
               },
               {
                 "t": "Smoking & alcohol",
-                "d": "Stop smoking as early as you can — even a few days helps your lungs. Avoid alcohol for 48 hours before. If you drink every day, tell your team first — stopping suddenly can be dangerous, and they can help."
+                "d": "If your surgery is planned, try to stop smoking at least 4 weeks before, ideally 8, and stop alcohol 4 weeks before. If you drink every day, don't stop suddenly: tell your care team first. Read more in the section below."
               },
               {
                 "t": "Bring with you",
@@ -164,10 +174,6 @@
             "body": "Most people arrive early in the morning. A nurse will settle you in and the anesthesia team will meet you. You'll have an IV placed, and when it's time, you'll be brought to the operating room.",
             "note": "Not everyone comes in on the morning of surgery. Some people are admitted the day before — for tests, medication changes, or because they live far from the hospital — and some are already in hospital before the operation is booked. Your team will tell you when to arrive; the times below are one common example, not your schedule.",
             "timeline": [
-              {
-                "time": "6:00",
-                "t": "Arrival and registration"
-              },
               {
                 "time": "7:00",
                 "t": "Final preparations, IV, family says see-you-soon"
@@ -189,7 +195,7 @@
                 "t": "Family receives an update and may visit briefly"
               }
             ],
-            "callout": "You will not feel or remember any of the operation. The surgical team watches over you every second."
+            "callout": "You'll be under general anesthesia, so you won't feel the operation, and most people don't remember any of it. The surgical team watches over you every second."
           },
           "hospital": {
             "heading": "Your time in hospital",
@@ -215,7 +221,7 @@
           },
           "home": {
             "heading": "The weeks after, at home",
-            "body": "Recovery is gradual. Some days feel better than others — this is common. Most patients feel noticeably better by week three, and close to themselves by week six.",
+            "body": "Recovery is gradual. Some days feel better than others — this is common. Most patients feel noticeably better by week three, and close to themselves by week six. Week 1 is your first week at home.",
             "timeline": [
               {
                 "week": "Week 1",
@@ -254,12 +260,12 @@
             "body": "The single most important rule for the first six weeks: protect your breastbone. It was carefully put back together and needs time to knit.",
             "rules": [
               {
-                "t": "No lifting over 5 kg (10 lb)",
-                "d": "For six weeks. That's about a bag of groceries."
+                "t": "Lifting",
+                "d": "Your care team will tell you how to protect your breastbone while it heals. Many teams ask you not to lift more than about 4.5 kg (10 lb) for 6 weeks. Others use an approach called Keep Your Move in the Tube, which lets you use your arms close to your body as long as it doesn't hurt. Follow your own team's advice."
               },
               {
-                "t": "No pushing or pulling heavy doors",
-                "d": "Let others open doors for you. Use both arms for light tasks."
+                "t": "Heavy doors",
+                "d": "Many teams ask you not to push or pull heavy doors at first. Let others open them for you, or ask your team what is safe. Use both arms for light tasks."
               },
               {
                 "t": "Driving",
@@ -354,10 +360,6 @@
             "note": "Not everyone comes in on the morning of surgery. Some people are admitted the day before — for tests, medication changes, or because they live far from the hospital — and some are already in hospital before the operation is booked. Your team will tell you when to arrive; the times below are one common example, not your schedule.",
             "timeline": [
               {
-                "time": "6:00",
-                "t": "Arrival and registration"
-              },
-              {
                 "time": "7:00",
                 "t": "Final preparations, IV, family says see-you-soon"
               },
@@ -378,7 +380,7 @@
                 "t": "Family receives an update and may visit briefly"
               }
             ],
-            "callout": "You will not feel or remember any of the operation. The surgical team watches over you every second."
+            "callout": "You'll be under general anesthesia, so you won't feel the operation, and most people don't remember any of it. The surgical team watches over you every second."
           },
           "hospital": {
             "heading": "Your time in hospital",
@@ -404,7 +406,7 @@
           },
           "home": {
             "heading": "The weeks after, at home",
-            "body": "Recovery is gradual. Some days feel better than others — this is common. Most patients feel noticeably better by week three and close to themselves by week six.",
+            "body": "Recovery is gradual. Some days feel better than others — this is common. Most patients feel noticeably better by week three and close to themselves by week six. Week 1 is your first week at home.",
             "timeline": [
               {
                 "week": "Week 1",
@@ -443,12 +445,12 @@
             "body": "The single most important rule for the first six weeks: protect your breastbone. It was carefully put back together and needs time to knit. If you received a mechanical valve, you will also take a blood thinner (warfarin) for life.",
             "rules": [
               {
-                "t": "No lifting over 5 kg (10 lb)",
-                "d": "For six weeks. That's about a bag of groceries."
+                "t": "Lifting",
+                "d": "Your care team will tell you how to protect your breastbone while it heals. Many teams ask you not to lift more than about 4.5 kg (10 lb) for 6 weeks. Others use an approach called Keep Your Move in the Tube, which lets you use your arms close to your body as long as it doesn't hurt. Follow your own team's advice."
               },
               {
-                "t": "No pushing or pulling heavy doors",
-                "d": "Let others open doors for you. Use both arms for light tasks."
+                "t": "Heavy doors",
+                "d": "Many teams ask you not to push or pull heavy doors at first. Let others open them for you, or ask your team what is safe. Use both arms for light tasks."
               },
               {
                 "t": "Driving",
@@ -487,7 +489,7 @@
         "name": "Minimally invasive coronary bypass",
         "short": "MICS CABG",
         "lede": "A bypass done through a small opening between the ribs — no breastbone cut.",
-        "duration": "3 to 4 hours",
+        "duration": "About 3 hours",
         "stay": "Often home day 1–3",
         "recovery": "3 to 4 weeks at home",
         "symbol": "heart.text.square",
@@ -536,7 +538,7 @@
               },
               {
                 "t": "Lung preparation",
-                "d": "Because the surgeon works near the left lung, stopping smoking even a few days early makes a real difference."
+                "d": "Because the surgeon works near the left lung, stopping smoking makes a real difference. If your surgery is planned, try to stop at least 4 weeks before, ideally 8. Stopping at any point still helps."
               },
               {
                 "t": "Bring with you",
@@ -550,10 +552,6 @@
             "note": "Not everyone comes in on the morning of surgery. Some people are admitted the day before — for tests, medication changes, or because they live far from the hospital — and some are already in hospital before the operation is booked. Your team will tell you when to arrive; the times below are one common example, not your schedule.",
             "timeline": [
               {
-                "time": "6:00",
-                "t": "Arrival and registration"
-              },
-              {
                 "time": "7:00",
                 "t": "Final preparations, IV, family says see-you-soon"
               },
@@ -566,7 +564,7 @@
                 "t": "Surgery begins"
               },
               {
-                "time": "11:30",
+                "time": "11:00",
                 "t": "Surgery complete — you move to the intensive care unit"
               },
               {
@@ -574,14 +572,14 @@
                 "t": "Family receives an update and may visit briefly"
               }
             ],
-            "callout": "You will not feel or remember any of the operation. The surgical team watches over you every second."
+            "callout": "You'll be under general anesthesia, so you won't feel the operation, and most people don't remember any of it. The surgical team watches over you every second."
           },
           "hospital": {
             "heading": "Your time in hospital",
-            "body": "The usual routine is a 12 to 24 hour stay in the ICU, then the ward. Some people go home the day after surgery; most go home on day 2 or 3.",
+            "body": "After surgery you go to the ICU, for a few hours or overnight. How long depends on how you are doing and what time your operation finishes. Then you move to the ward. Some people go home the day after surgery; most go home on day 2 or 3.",
             "phases": [
               {
-                "t": "In the ICU (12 to 24 hours)",
+                "t": "In the ICU",
                 "d": "You'll wake up gradually. The breathing tube is usually removed in the operating room — sometimes in the ICU shortly after. A small drain sits between the ribs, and you'll have a urinary catheter (a tube to drain urine) and a few IV lines."
               },
               {
@@ -600,7 +598,7 @@
           },
           "home": {
             "heading": "The weeks after, at home",
-            "body": "Recovery is noticeably quicker because the breastbone was not opened. Most patients are back to their normal routine by week four.",
+            "body": "Recovery is noticeably quicker because the breastbone was not opened. Most patients are back to their normal routine by week four. Week 1 is your first week at home.",
             "timeline": [
               {
                 "week": "Week 1",
@@ -640,7 +638,7 @@
             "rules": [
               {
                 "t": "Lifting",
-                "d": "Avoid lifting more than 10 kg (22 lb) for 2 to 3 weeks. After that, guided by comfort."
+                "d": "Avoid lifting more than about 4.5 kg (10 lb) in the first week. After that, let your pain guide you, and follow your care team's advice."
               },
               {
                 "t": "Driving",
@@ -673,7 +671,7 @@
         "short": "Mini valve",
         "lede": "Valve repair or replacement through a small side incision instead of the breastbone.",
         "duration": "3 to 5 hours",
-        "stay": "4 to 6 days in hospital",
+        "stay": "3 to 6 days, including one night in the ICU",
         "recovery": "4 to 6 weeks at home",
         "symbol": "arrow.triangle.branch",
         "category": "mini",
@@ -737,10 +735,6 @@
             "note": "Not everyone comes in on the morning of surgery. Some people are admitted the day before — for tests, medication changes, or because they live far from the hospital — and some are already in hospital before the operation is booked. Your team will tell you when to arrive; the times below are one common example, not your schedule.",
             "timeline": [
               {
-                "time": "6:00",
-                "t": "Arrival and registration"
-              },
-              {
                 "time": "7:00",
                 "t": "Final preparations, IV, family says see-you-soon"
               },
@@ -761,14 +755,14 @@
                 "t": "Family receives an update and may visit briefly"
               }
             ],
-            "callout": "You will not feel or remember any of the operation. The surgical team watches over you every second."
+            "callout": "You'll be under general anesthesia, so you won't feel the operation, and most people don't remember any of it. The surgical team watches over you every second."
           },
           "hospital": {
             "heading": "Your time in hospital",
-            "body": "The first night is in the ICU for close monitoring. Most patients move to a regular room within 24 hours and go home in 4 to 6 days.",
+            "body": "The first night is spent in the intensive care unit (ICU) so the team can watch you closely. The rest of your stay is on the ward. Most people are in hospital for 3 to 6 days in total, including the night in the ICU.",
             "phases": [
               {
-                "t": "In the ICU (first 24 hours)",
+                "t": "In the ICU (one night)",
                 "d": "You'll wake up gradually. The breathing tube is usually removed within a few hours. One or two small drains sit between the ribs."
               },
               {
@@ -776,7 +770,7 @@
                 "d": "Walking usually begins. Physiotherapy starts gently. Pain is controlled. Most drains come out. If a mechanical valve was placed, warfarin starts."
               },
               {
-                "t": "Ward, days 4–5",
+                "t": "Ward, days 4–6",
                 "d": "Longer walks, stairs with a therapist, breathing exercises. The team will teach you how to care for the small chest incision."
               },
               {
@@ -787,7 +781,7 @@
           },
           "home": {
             "heading": "The weeks after, at home",
-            "body": "Recovery is often quicker than after surgery through the breastbone, because the breastbone is not cut. Most patients feel close to themselves by week four.",
+            "body": "Recovery is often quicker than after surgery through the breastbone, because the breastbone is not cut. Most patients feel close to themselves by week four. Week 1 is your first week at home.",
             "timeline": [
               {
                 "week": "Week 1",
@@ -859,7 +853,8 @@
               }
             ]
           }
-        }
+        },
+        "pathway": "overnight"
       },
       {
         "key": "laac",
@@ -949,7 +944,7 @@
                 "t": "Family receives an update; many patients are already awake and comfortable"
               }
             ],
-            "callout": "You will not feel or remember any of the procedure. The surgical team watches over you every second."
+            "callout": "You'll be under general anesthesia, so you won't feel the operation, and most people don't remember any of it. The surgical team watches over you every second."
           },
           "hospital": {
             "heading": "Your time in hospital",
@@ -975,7 +970,7 @@
           },
           "home": {
             "heading": "The weeks after, at home",
-            "body": "Recovery is quick. Most patients feel close to themselves within 2 to 3 weeks.",
+            "body": "Recovery is quick. Most patients feel close to themselves within 2 to 3 weeks. Week 1 is your first week at home.",
             "timeline": [
               {
                 "week": "Week 1",
@@ -1015,7 +1010,7 @@
             "rules": [
               {
                 "t": "Lifting",
-                "d": "Avoid lifting more than 10 kg (22 lb) for 2 weeks, then guided by comfort."
+                "d": "Avoid lifting more than about 4.5 kg (10 lb) in the first week. After that, let your pain guide you, and follow your care team's advice."
               },
               {
                 "t": "Driving",
@@ -1100,7 +1095,7 @@
               },
               {
                 "t": "Smoking & alcohol",
-                "d": "Stop smoking as early as you can — even a few days helps your lungs. Avoid alcohol for 48 hours before. If you drink every day, tell your team first — stopping suddenly can be dangerous, and they can help."
+                "d": "If your surgery is planned, try to stop smoking at least 4 weeks before, ideally 8, and stop alcohol 4 weeks before. If you drink every day, don't stop suddenly: tell your care team first. Read more in the section below."
               },
               {
                 "t": "Bring with you",
@@ -1113,10 +1108,6 @@
             "body": "Most people arrive early in the morning. A nurse will settle you in and the anesthesia team will meet you. You'll have an IV placed, and when it's time, you'll be brought to the operating room.",
             "note": "Not everyone comes in on the morning of surgery. Some people are admitted the day before — for tests, medication changes, or because they live far from the hospital — and some are already in hospital before the operation is booked. Your team will tell you when to arrive; the times below are one common example, not your schedule.",
             "timeline": [
-              {
-                "time": "6:00",
-                "t": "Arrival and registration"
-              },
               {
                 "time": "7:00",
                 "t": "Final preparations, IV, family says see-you-soon"
@@ -1138,7 +1129,7 @@
                 "t": "Family receives an update and may visit briefly"
               }
             ],
-            "callout": "You will not feel or remember any of the operation. The surgical team watches over you every second."
+            "callout": "You'll be under general anesthesia, so you won't feel the operation, and most people don't remember any of it. The surgical team watches over you every second."
           },
           "hospital": {
             "heading": "Your time in hospital",
@@ -1164,7 +1155,7 @@
           },
           "home": {
             "heading": "The weeks after, at home",
-            "body": "Recovery is gradual. Some days feel better than others — this is common. Most patients feel noticeably better by week three, and close to themselves by week six.",
+            "body": "Recovery is gradual. Some days feel better than others — this is common. Most patients feel noticeably better by week three, and close to themselves by week six. Week 1 is your first week at home.",
             "timeline": [
               {
                 "week": "Week 1",
@@ -1203,12 +1194,12 @@
             "body": "The single most important rule for the first six weeks: protect your breastbone. It was carefully put back together and needs time to knit.",
             "rules": [
               {
-                "t": "No lifting over 5 kg (10 lb)",
-                "d": "For six weeks. That's about a bag of groceries."
+                "t": "Lifting",
+                "d": "Your care team will tell you how to protect your breastbone while it heals. Many teams ask you not to lift more than about 4.5 kg (10 lb) for 6 weeks. Others use an approach called Keep Your Move in the Tube, which lets you use your arms close to your body as long as it doesn't hurt. Follow your own team's advice."
               },
               {
-                "t": "No pushing or pulling heavy doors",
-                "d": "Let others open doors for you. Use both arms for light tasks."
+                "t": "Heavy doors",
+                "d": "Many teams ask you not to push or pull heavy doors at first. Let others open them for you, or ask your team what is safe. Use both arms for light tasks."
               },
               {
                 "t": "Driving",
@@ -1311,13 +1302,9 @@
           },
           "day": {
             "heading": "The day of your surgery",
-            "body": "There is usually no planned arrival time. Once the diagnosis is made the team moves quickly: a nurse settles you in, the anesthesia team meets you, an IV is placed, and you are brought to the operating room.",
+            "body": "Most dissection surgery is done as an emergency, often soon after you reach the hospital. Once the diagnosis is made the team moves quickly: a nurse settles you in, the anesthesia team meets you, an IV is placed, and you are brought to the operating room.",
             "note": "A dissection repair is usually an emergency. Most people are already in hospital and go to the operating room within hours of the diagnosis, rather than arriving from home on a planned morning. The times below show the shape of the day — the hours themselves will not match yours.",
             "timeline": [
-              {
-                "time": "6:00",
-                "t": "Arrival and registration"
-              },
               {
                 "time": "7:00",
                 "t": "Final preparations, IV, family says see-you-soon"
@@ -1339,7 +1326,7 @@
                 "t": "Family receives an update and may visit briefly"
               }
             ],
-            "callout": "You will not feel or remember any of the operation. The surgical team watches over you every second."
+            "callout": "You'll be under general anesthesia, so you won't feel the operation, and most people don't remember any of it. The surgical team watches over you every second."
           },
           "hospital": {
             "heading": "Your time in hospital",
@@ -1365,7 +1352,7 @@
           },
           "home": {
             "heading": "The weeks after, at home",
-            "body": "Recovery after a dissection repair is gradual and often takes longer than after planned heart surgery — two to three months is common. Expect both good days and harder ones. Feeling tired, anxious or low for a while is common too; tell your team if it does not ease.",
+            "body": "Recovery after a dissection repair is gradual and often takes longer than after planned heart surgery — two to three months is common. Expect both good days and harder ones. Feeling tired, anxious or low for a while is common too; tell your team if it does not ease. Week 1 is your first week at home.",
             "timeline": [
               {
                 "week": "Weeks 1–2",
@@ -1451,7 +1438,7 @@
         "short": "Septal closure",
         "lede": "Closing a hole between the two upper chambers of the heart.",
         "duration": "2 to 4 hours",
-        "stay": "3 to 5 days in hospital",
+        "stay": "3 to 6 days, including one night in the ICU",
         "recovery": "4 to 6 weeks at home",
         "symbol": "circle.grid.cross",
         "category": "open",
@@ -1503,7 +1490,7 @@
               },
               {
                 "t": "Smoking & alcohol",
-                "d": "Stop smoking as early as you can — even a few days helps your lungs. Avoid alcohol for 48 hours before. If you drink every day, tell your team first — stopping suddenly can be dangerous, and they can help."
+                "d": "If your surgery is planned, try to stop smoking at least 4 weeks before, ideally 8, and stop alcohol 4 weeks before. If you drink every day, don't stop suddenly: tell your care team first. Read more in the section below."
               },
               {
                 "t": "Bring with you",
@@ -1516,10 +1503,6 @@
             "body": "Most people arrive early in the morning. A nurse will settle you in and the anesthesia team will meet you. You'll have an IV placed, and when it's time, you'll be brought to the operating room.",
             "note": "Not everyone comes in on the morning of surgery. Some people are admitted the day before — for tests, medication changes, or because they live far from the hospital — and some are already in hospital before the operation is booked. Your team will tell you when to arrive; the times below are one common example, not your schedule.",
             "timeline": [
-              {
-                "time": "6:00",
-                "t": "Arrival and registration"
-              },
               {
                 "time": "7:00",
                 "t": "Final preparations, IV, family says see-you-soon"
@@ -1541,14 +1524,14 @@
                 "t": "Family receives an update and may visit briefly"
               }
             ],
-            "callout": "You will not feel or remember any of the operation. The surgical team watches over you every second."
+            "callout": "You'll be under general anesthesia, so you won't feel the operation, and most people don't remember any of it. The surgical team watches over you every second."
           },
           "hospital": {
             "heading": "Your time in hospital",
-            "body": "The first night is spent in the intensive care unit (ICU) so the team can watch you closely. Most patients move to a regular room within 24 to 48 hours.",
+            "body": "The first night is spent in the intensive care unit (ICU) so the team can watch you closely. The rest of your stay is on the ward. Most people are in hospital for 3 to 6 days in total, including the night in the ICU.",
             "phases": [
               {
-                "t": "In the ICU (first 24 hours)",
+                "t": "In the ICU (one night)",
                 "d": "You'll wake up gradually. A breathing tube is usually removed within a few hours. You may have several small drains and IV lines — these come out one by one over the next days."
               },
               {
@@ -1567,7 +1550,7 @@
           },
           "home": {
             "heading": "The weeks after, at home",
-            "body": "Recovery is gradual. Some days feel better than others — this is common. Most patients feel noticeably better by week three, and close to themselves by week six.",
+            "body": "Recovery is gradual. Some days feel better than others — this is common. Most patients feel noticeably better by week three, and close to themselves by week six. Week 1 is your first week at home.",
             "timeline": [
               {
                 "week": "Week 1",
@@ -1606,12 +1589,12 @@
             "body": "The single most important rule in the first weeks: protect your breastbone, for as long as your team advises. It was carefully put back together and needs time to knit.",
             "rules": [
               {
-                "t": "No lifting over 5 kg (10 lb)",
-                "d": "For the first weeks, as long as your team advises. That's about a bag of groceries."
+                "t": "Lifting",
+                "d": "Your care team will tell you how to protect your breastbone while it heals. Many teams ask you not to lift more than about 4.5 kg (10 lb) for 6 weeks. Others use an approach called Keep Your Move in the Tube, which lets you use your arms close to your body as long as it doesn't hurt. Follow your own team's advice."
               },
               {
-                "t": "No pushing or pulling heavy doors",
-                "d": "Let others open doors for you. Use both arms for light tasks."
+                "t": "Heavy doors",
+                "d": "Many teams ask you not to push or pull heavy doors at first. Let others open them for you, or ask your team what is safe. Use both arms for light tasks."
               },
               {
                 "t": "Driving",
@@ -1631,7 +1614,8 @@
               }
             ]
           }
-        }
+        },
+        "pathway": "overnight"
       },
       {
         "key": "maze",
@@ -1691,7 +1675,7 @@
               },
               {
                 "t": "Smoking & alcohol",
-                "d": "Stop smoking as early as you can — even a few days helps your lungs. Avoid alcohol for 48 hours before. If you drink every day, tell your team first — stopping suddenly can be dangerous, and they can help."
+                "d": "If your surgery is planned, try to stop smoking at least 4 weeks before, ideally 8, and stop alcohol 4 weeks before. If you drink every day, don't stop suddenly: tell your care team first. Read more in the section below."
               },
               {
                 "t": "Bring with you",
@@ -1704,10 +1688,6 @@
             "body": "Most people arrive early in the morning. A nurse will settle you in and the anesthesia team will meet you. You'll have an IV placed, and when it's time, you'll be brought to the operating room.",
             "note": "Not everyone comes in on the morning of surgery. Some people are admitted the day before — for tests, medication changes, or because they live far from the hospital — and some are already in hospital before the operation is booked. Your team will tell you when to arrive; the times below are one common example, not your schedule.",
             "timeline": [
-              {
-                "time": "6:00",
-                "t": "Arrival and registration"
-              },
               {
                 "time": "7:00",
                 "t": "Final preparations, IV, family says see-you-soon"
@@ -1729,7 +1709,7 @@
                 "t": "Family receives an update and may visit briefly"
               }
             ],
-            "callout": "You will not feel or remember any of the operation. The surgical team watches over you every second."
+            "callout": "You'll be under general anesthesia, so you won't feel the operation, and most people don't remember any of it. The surgical team watches over you every second."
           },
           "hospital": {
             "heading": "Your time in hospital",
@@ -1755,7 +1735,7 @@
           },
           "home": {
             "heading": "The weeks after, at home",
-            "body": "Recovery is gradual. Some days feel better than others — this is common. Most patients feel noticeably better by week three, and close to themselves by week six.",
+            "body": "Recovery is gradual. Some days feel better than others — this is common. Most patients feel noticeably better by week three, and close to themselves by week six. Week 1 is your first week at home.",
             "timeline": [
               {
                 "week": "Week 1",
@@ -1794,12 +1774,12 @@
             "body": "The single most important rule for the first six weeks: protect your breastbone. It was carefully put back together and needs time to knit.",
             "rules": [
               {
-                "t": "No lifting over 5 kg (10 lb)",
-                "d": "For six weeks. That's about a bag of groceries."
+                "t": "Lifting",
+                "d": "Your care team will tell you how to protect your breastbone while it heals. Many teams ask you not to lift more than about 4.5 kg (10 lb) for 6 weeks. Others use an approach called Keep Your Move in the Tube, which lets you use your arms close to your body as long as it doesn't hurt. Follow your own team's advice."
               },
               {
-                "t": "No pushing or pulling heavy doors",
-                "d": "Let others open doors for you. Use both arms for light tasks."
+                "t": "Heavy doors",
+                "d": "Many teams ask you not to push or pull heavy doors at first. Let others open them for you, or ask your team what is safe. Use both arms for light tasks."
               },
               {
                 "t": "Driving",
@@ -1882,7 +1862,7 @@
               },
               {
                 "t": "Smoking & alcohol",
-                "d": "Stop smoking as early as you can — even a few days helps your lungs. Avoid alcohol for 48 hours before. If you drink every day, tell your team first — stopping suddenly can be dangerous, and they can help."
+                "d": "If your surgery is planned, try to stop smoking at least 4 weeks before, ideally 8, and stop alcohol 4 weeks before. If you drink every day, don't stop suddenly: tell your care team first. Read more in the section below."
               },
               {
                 "t": "Bring with you",
@@ -1895,10 +1875,6 @@
             "body": "Most people arrive early in the morning. A nurse will settle you in and the anesthesia team will meet you. You'll have an IV placed, and when it's time, you'll be brought to the operating room.",
             "note": "Not everyone comes in on the morning of surgery. Some people are admitted the day before — for tests, medication changes, or because they live far from the hospital — and some are already in hospital before the operation is booked. Your team will tell you when to arrive; the times below are one common example, not your schedule.",
             "timeline": [
-              {
-                "time": "6:00",
-                "t": "Arrival and registration"
-              },
               {
                 "time": "7:00",
                 "t": "Final preparations, IV, family says see-you-soon"
@@ -1920,7 +1896,7 @@
                 "t": "Family receives an update and may visit briefly"
               }
             ],
-            "callout": "You will not feel or remember any of the operation. The surgical team watches over you every second."
+            "callout": "You'll be under general anesthesia, so you won't feel the operation, and most people don't remember any of it. The surgical team watches over you every second."
           },
           "hospital": {
             "heading": "Your time in hospital",
@@ -1946,7 +1922,7 @@
           },
           "home": {
             "heading": "The weeks after, at home",
-            "body": "Recovery is gradual. Some days feel better than others — this is common. Most patients feel noticeably better by week three, and close to themselves by week six.",
+            "body": "Recovery is gradual. Some days feel better than others — this is common. Most patients feel noticeably better by week three, and close to themselves by week six. Week 1 is your first week at home.",
             "timeline": [
               {
                 "week": "Week 1",
@@ -1985,12 +1961,12 @@
             "body": "The single most important rule for the first six weeks: protect your breastbone. It was carefully put back together and needs time to knit.",
             "rules": [
               {
-                "t": "No lifting over 5 kg (10 lb)",
-                "d": "For six weeks. That's about a bag of groceries."
+                "t": "Lifting",
+                "d": "Your care team will tell you how to protect your breastbone while it heals. Many teams ask you not to lift more than about 4.5 kg (10 lb) for 6 weeks. Others use an approach called Keep Your Move in the Tube, which lets you use your arms close to your body as long as it doesn't hurt. Follow your own team's advice."
               },
               {
-                "t": "No pushing or pulling heavy doors",
-                "d": "Let others open doors for you. Use both arms for light tasks."
+                "t": "Heavy doors",
+                "d": "Many teams ask you not to push or pull heavy doors at first. Let others open them for you, or ask your team what is safe. Use both arms for light tasks."
               },
               {
                 "t": "Driving",
@@ -2018,7 +1994,7 @@
         "short": "Transplant",
         "lede": "Replacing a failing heart with a healthy donor heart.",
         "duration": "4 to 6 hours",
-        "stay": "2 to 4 weeks in hospital",
+        "stay": "Usually 14 to 21 days, sometimes longer",
         "recovery": "3 to 6 months at home",
         "symbol": "arrow.triangle.2.circlepath",
         "category": "open",
@@ -2080,13 +2056,9 @@
           },
           "day": {
             "heading": "The day of your surgery",
-            "body": "There is no set arrival time — you come in when a donor heart becomes available. A nurse will settle you in and the anesthesia team will meet you. You'll have an IV placed, and when it's time, you'll be brought to the operating room.",
+            "body": "When a heart becomes available, your transplant team will call you and tell you when and where to come. A nurse will settle you in and the anesthesia team will meet you. You'll have an IV placed, and when it's time, you'll be brought to the operating room.",
             "note": "A transplant is not scheduled in advance. You may be called in at any hour once a donor heart becomes available, and many people are already in hospital waiting. The times below show the order of the day, not the clock — your team will tell you when to come and how quickly.",
             "timeline": [
-              {
-                "time": "6:00",
-                "t": "Arrival and registration"
-              },
               {
                 "time": "7:00",
                 "t": "Final preparations, IV, family says see-you-soon"
@@ -2108,7 +2080,7 @@
                 "t": "Family receives an update and may visit briefly"
               }
             ],
-            "callout": "You will not feel or remember any of the operation. The surgical team watches over you every second."
+            "callout": "You'll be under general anesthesia, so you won't feel the operation, and most people don't remember any of it. The surgical team watches over you every second."
           },
           "hospital": {
             "heading": "Your time in hospital",
@@ -2134,7 +2106,7 @@
           },
           "home": {
             "heading": "The months after, at home",
-            "body": "Recovery takes longer than after other heart surgery and includes daily anti-rejection medicine and frequent check-ups. Progress often comes unevenly rather than steadily — tell your team about anything that worries you.",
+            "body": "Recovery takes longer than after other heart surgery and includes daily anti-rejection medicine and frequent check-ups. Progress often comes unevenly rather than steadily — tell your team about anything that worries you. Week 1 is your first week at home.",
             "timeline": [
               {
                 "week": "Weeks 1–2",
@@ -2179,16 +2151,16 @@
             "body": "Two things matter most early on: protecting your breastbone while it knits, and protecting yourself from infection while your anti-rejection medicines are at their strongest.",
             "rules": [
               {
-                "t": "No lifting over 5 kg (10 lb)",
-                "d": "For six weeks. That's about a bag of groceries."
+                "t": "Lifting",
+                "d": "Your care team will tell you how to protect your breastbone while it heals. Many teams ask you not to lift more than about 4.5 kg (10 lb) for 6 weeks. Others use an approach called Keep Your Move in the Tube, which lets you use your arms close to your body as long as it doesn't hurt. Follow your own team's advice."
               },
               {
-                "t": "No pushing or pulling heavy doors",
-                "d": "Let others open doors for you. Use both arms for light tasks."
+                "t": "Heavy doors",
+                "d": "Many teams ask you not to push or pull heavy doors at first. Let others open them for you, or ask your team what is safe. Use both arms for light tasks."
               },
               {
                 "t": "Infection and rejection",
-                "d": "Your team will give you a fever threshold lower than usual and a list of signs to report — call them right away if any appear. Never start a new medicine (even over the counter), supplement, herbal product or grapefruit product without checking with them first."
+                "d": "If your temperature goes up at all, call your transplant team right away for guidance. They will also give you a list of other signs to report; call them right away if any appear. Never start a new medicine (even over the counter), supplement, herbal product or grapefruit product without checking with them first."
               },
               {
                 "t": "Driving",
@@ -2216,7 +2188,7 @@
         "short": "LVAD",
         "lede": "A small pump that helps a weakened heart move blood through the body.",
         "duration": "4 to 6 hours",
-        "stay": "Weeks, sometimes longer",
+        "stay": "Usually 14 to 21 days, sometimes longer",
         "recovery": "Months, and varies widely",
         "symbol": "bolt.heart.fill",
         "category": "open",
@@ -2268,7 +2240,7 @@
               },
               {
                 "t": "Smoking & alcohol",
-                "d": "Stop smoking as early as you can — even a few days helps your lungs. Avoid alcohol for 48 hours before. If you drink every day, tell your team first — stopping suddenly can be dangerous, and they can help."
+                "d": "If your surgery is planned, try to stop smoking at least 4 weeks before, ideally 8, and stop alcohol 4 weeks before. If you drink every day, don't stop suddenly: tell your care team first. Read more in the section below."
               },
               {
                 "t": "Bring with you",
@@ -2281,10 +2253,6 @@
             "body": "Most people arrive early in the morning, though many are already in hospital by then. A nurse will settle you in and the anesthesia team will meet you. You'll have an IV placed, and when it's time, you'll be brought to the operating room.",
             "note": "Many people receiving an LVAD are already in hospital, sometimes for days or weeks beforehand, on medication to support the heart. If you are coming from home you may still be admitted the day before. Your team will tell you when to arrive; the times below are one common example.",
             "timeline": [
-              {
-                "time": "6:00",
-                "t": "Arrival and registration"
-              },
               {
                 "time": "7:00",
                 "t": "Final preparations, IV, family says see-you-soon"
@@ -2306,7 +2274,7 @@
                 "t": "Family receives an update and may visit briefly"
               }
             ],
-            "callout": "You will not feel or remember any of the operation. The surgical team watches over you every second."
+            "callout": "You'll be under general anesthesia, so you won't feel the operation, and most people don't remember any of it. The surgical team watches over you every second."
           },
           "hospital": {
             "heading": "Your time in hospital",
@@ -2332,13 +2300,13 @@
           },
           "home": {
             "heading": "The weeks after, at home",
-            "body": "Going home with an LVAD means new routines: caring for the driveline (the cable through your skin), managing batteries, and staying in close touch with your team. Most people find it becomes familiar, though it takes longer for some than others. The stages below are a rough shape, not a schedule — many people are still in hospital for part of this period.",
+            "body": "Going home with an LVAD means new routines: caring for the driveline (the cable through your skin), managing batteries, and staying in close touch with your team. Most people find it becomes familiar, though it takes longer for some than others. The stages below are a rough shape, not a schedule. Week 1 is your first week at home.",
             "timeline": [
               {
                 "week": "Weeks 1–2",
                 "fromWeek": 1,
                 "title": "Settling in",
-                "d": "If you are home by now, the early days are mostly about routine: driveline care, battery changes, and frequent contact with your team. Plenty of people are still in hospital at this stage."
+                "d": "The early days are mostly about routine: driveline care, battery changes, and frequent contact with your team."
               },
               {
                 "week": "Weeks 3–4",
@@ -2377,16 +2345,20 @@
             "body": "Two things matter most in the early weeks: protecting your breastbone while it knits, and protecting your driveline (the cable through your skin), which must never be pulled or tugged.",
             "rules": [
               {
-                "t": "No lifting over 5 kg (10 lb)",
-                "d": "For six weeks. That's about a bag of groceries."
+                "t": "Lifting",
+                "d": "Your care team will tell you how to protect your breastbone while it heals. Many teams ask you not to lift more than about 4.5 kg (10 lb) for 6 weeks. Others use an approach called Keep Your Move in the Tube, which lets you use your arms close to your body as long as it doesn't hurt. Follow your own team's advice."
               },
               {
-                "t": "No pushing or pulling heavy doors",
-                "d": "Let others open doors for you. Use both arms for light tasks."
+                "t": "Heavy doors",
+                "d": "Many teams ask you not to push or pull heavy doors at first. Let others open them for you, or ask your team what is safe. Use both arms for light tasks."
               },
               {
                 "t": "Water and power",
                 "d": "Never put the controller or device in water — no baths, pools or hot tubs. Shower only once your team says you can, using the kit and steps they teach you. Always carry charged backup batteries, and never disconnect both power sources at the same time."
+              },
+              {
+                "t": "Blood thinners",
+                "d": "Most patients take warfarin (Coumadin), and some also take aspirin. Your care team will decide which blood thinners are right for you."
               },
               {
                 "t": "Driving",
@@ -2465,7 +2437,7 @@
               },
               {
                 "t": "Smoking & alcohol",
-                "d": "Stop smoking as early as you can — even a few days helps your lungs. Avoid alcohol for 48 hours before. If you drink every day, tell your team first — stopping suddenly can be dangerous, and they can help."
+                "d": "If your surgery is planned, try to stop smoking at least 4 weeks before, ideally 8, and stop alcohol 4 weeks before. If you drink every day, don't stop suddenly: tell your care team first. Read more in the section below."
               },
               {
                 "t": "Bring with you",
@@ -2478,10 +2450,6 @@
             "body": "Most people arrive early in the morning. A nurse will settle you in and the anesthesia team will meet you. You'll have an IV placed, and when it's time, you'll be brought to the operating room.",
             "note": "Not everyone comes in on the morning of surgery. Some people are admitted the day before — for tests, medication changes, or because they live far from the hospital — and some are already in hospital before the operation is booked. Your team will tell you when to arrive; the times below are one common example, not your schedule.",
             "timeline": [
-              {
-                "time": "6:00",
-                "t": "Arrival and registration"
-              },
               {
                 "time": "7:00",
                 "t": "Final preparations, IV, family says see-you-soon"
@@ -2503,7 +2471,7 @@
                 "t": "Family receives an update and may visit briefly"
               }
             ],
-            "callout": "You will not feel or remember any of the operation. The surgical team watches over you every second."
+            "callout": "You'll be under general anesthesia, so you won't feel the operation, and most people don't remember any of it. The surgical team watches over you every second."
           },
           "hospital": {
             "heading": "Your time in hospital",
@@ -2529,7 +2497,7 @@
           },
           "home": {
             "heading": "The weeks after, at home",
-            "body": "Recovery is gradual. Some days feel better than others — this is common. Most patients feel noticeably better by week three, and close to themselves by week six.",
+            "body": "Recovery is gradual. Some days feel better than others — this is common. Most patients feel noticeably better by week three, and close to themselves by week six. Week 1 is your first week at home.",
             "timeline": [
               {
                 "week": "Week 1",
@@ -2568,12 +2536,12 @@
             "body": "The single most important rule for the first six weeks: protect your breastbone. It was carefully put back together and needs time to knit.",
             "rules": [
               {
-                "t": "No lifting over 5 kg (10 lb)",
-                "d": "For six weeks. That's about a bag of groceries."
+                "t": "Lifting",
+                "d": "Your care team will tell you how to protect your breastbone while it heals. Many teams ask you not to lift more than about 4.5 kg (10 lb) for 6 weeks. Others use an approach called Keep Your Move in the Tube, which lets you use your arms close to your body as long as it doesn't hurt. Follow your own team's advice."
               },
               {
-                "t": "No pushing or pulling heavy doors",
-                "d": "Let others open doors for you. Use both arms for light tasks."
+                "t": "Heavy doors",
+                "d": "Many teams ask you not to push or pull heavy doors at first. Let others open them for you, or ask your team what is safe. Use both arms for light tasks."
               },
               {
                 "t": "Driving",
@@ -2611,12 +2579,12 @@
           "Sudden severe or tearing pain in the chest, back or belly",
           "Sudden or severe shortness of breath",
           "Fainting, or feeling you are about to pass out",
-          "Signs of a stroke — face drooping, weakness or numbness on one side, trouble speaking or understanding, sudden vision loss or loss of balance",
+          "Signs of a stroke — sudden confusion, face drooping, weakness or numbness on one side, trouble speaking or understanding, sudden vision loss or loss of balance",
           "A sudden severe headache, or a head injury while taking a blood thinner",
           "A wound that suddenly opens, or heavy bleeding that will not stop",
           "Coughing up blood",
           "A very fast or pounding heartbeat with dizziness or chest pain",
-          "Thoughts of harming yourself, or of ending your life"
+          "Thoughts of harming yourself, or of ending your life: call 911 or 9-8-8 (Suicide Crisis Helpline, Canada and US)"
         ]
       },
       "urgent": {
@@ -2624,6 +2592,7 @@
         "note": "Use the phone numbers your care team gave you, or your family doctor — whichever fits your concern. If you cannot reach anyone and you are worried, go to your nearest emergency department, or call your local emergency number if it cannot wait.",
         "signs": [
           "A fever above 38°C (100.4°F), or shaking chills",
+          "If you have had a heart transplant, call your transplant team if your temperature goes up at all",
           "Increasing redness, swelling, warmth, or drainage from an incision",
           "An incision that begins to open, or new or worsening drainage",
           "A clicking or shifting feeling in the breastbone, especially with pain or wound drainage",
@@ -2634,7 +2603,7 @@
           "A new irregular, racing, or very slow heartbeat",
           "Pain that your prescribed medication no longer controls",
           "Ongoing nausea or vomiting, or being unable to keep down fluids or medication",
-          "New confusion or unusual drowsiness",
+          "Confusion that comes on gradually, or unusual drowsiness",
           "Low mood or anxiety that is not easing after the first few weeks, or that is getting worse"
         ]
       },
@@ -2651,6 +2620,10 @@
           "Constipation, often from pain medication",
           "Mild swelling, bruising, or numbness in the leg where a vein was taken"
         ]
+      },
+      "lvad": {
+        "label": "If you have an LVAD",
+        "body": "If you have an LVAD, call your VAD team right away if your controller alarms, you lose power, or your driveline site bleeds, drains or looks red. If you pass out, have chest pain or can't breathe, call 911."
       }
     },
     "path": {
@@ -2672,9 +2645,267 @@
       "teamNote": "Every recovery is different, and your care team's plan always comes first. This page describes what often happens — not what will happen to you.",
       "redFlags": "Know the warning signs",
       "dayLine": "Day {n} after surgery",
-      "weekLine": "Week {n}",
+      "weekLine": "Week {n} at home",
       "surgeryDayLine": "Today is surgery day",
       "pathways": {
+        "catheter": {
+          "preOp": [
+            {
+              "t": "Before the procedure",
+              "d": "A planning visit is common: blood tests, an ECG, and often a CT scan. The team confirms which medicines to take on the day."
+            },
+            {
+              "t": "The night before",
+              "d": "Usually nothing to eat for some hours beforehand — your team gives you exact times."
+            },
+            {
+              "t": "Practical things",
+              "d": "Arrange a ride home and, ideally, someone to stay with you the first night."
+            }
+          ],
+          "phases": [
+            {
+              "key": "surgery",
+              "label": "Procedure day",
+              "days": "Day 0",
+              "fromDay": 0,
+              "milestones": [
+                {
+                  "t": "The procedure",
+                  "d": "Most often done through a vessel at the groin, usually with sedation rather than a general anaesthetic. It takes one to a few hours."
+                },
+                {
+                  "t": "Lying flat",
+                  "d": "You rest flat for a few hours afterwards so the entry point can seal."
+                }
+              ]
+            },
+            {
+              "key": "ward",
+              "label": "In hospital",
+              "days": "Days 0–2",
+              "fromDay": 1,
+              "milestones": [
+                {
+                  "t": "Up quickly",
+                  "d": "Usually walking the same evening or the next morning."
+                },
+                {
+                  "t": "Checks",
+                  "d": "The team watches your heart rhythm and the entry point; an ultrasound of the heart is common before you leave."
+                },
+                {
+                  "t": "Going home",
+                  "d": "Many people go home the next day or the day after."
+                }
+              ]
+            },
+            {
+              "key": "home",
+              "label": "Home",
+              "days": "Weeks 1–2",
+              "fromDay": 2,
+              "milestones": [
+                {
+                  "t": "The entry point",
+                  "d": "A groin bruise is common and fades over a week or two. Avoid heavy lifting for about a week."
+                },
+                {
+                  "t": "Back to your routine",
+                  "d": "Most people return to usual activities within days — your team will talk to you about driving."
+                },
+                {
+                  "t": "Follow-up",
+                  "d": "A clinic visit, often with a heart ultrasound, in the first weeks."
+                }
+              ]
+            }
+          ]
+        },
+        "short": {
+          "preOp": [
+            {
+              "t": "1–2 weeks before",
+              "d": "A pre-admission visit is common: blood tests, an ECG, a chest X-ray, and time with the team to ask your questions."
+            },
+            {
+              "t": "The days before",
+              "d": "Your team will tell you which medicines to keep taking, which to pause, and when. Blood thinners, and some diabetes and weight-loss medicines, often need to be paused several days early. Don't stop aspirin or any blood thinner unless you are told to. Many people are asked to wash with a special antiseptic soap."
+            },
+            {
+              "t": "The night before",
+              "d": "Follow your team's fasting instructions exactly. Often this means nothing to eat after midnight; some teams allow clear drinks until a few hours before. Pack light, and arrange a ride home and someone to stay with you for the first days."
+            }
+          ],
+          "phases": [
+            {
+              "key": "surgery",
+              "label": "Surgery day",
+              "days": "Day 0",
+              "fromDay": 0,
+              "milestones": [
+                {
+                  "t": "The operation",
+                  "d": "Done through one or more small incisions between the ribs, and takes one to a few hours. Your family can ask the team how they'll receive updates."
+                },
+                {
+                  "t": "Waking up",
+                  "d": "The breathing tube is often removed in the operating room. Many people spend the first night in intensive care or a recovery unit, with a small chest drain in place."
+                }
+              ]
+            },
+            {
+              "key": "ward",
+              "label": "On the ward",
+              "days": "Days 1–2",
+              "fromDay": 1,
+              "milestones": [
+                {
+                  "t": "Up and walking",
+                  "d": "Walking often starts the day after surgery, a little more each time, with breathing exercises."
+                },
+                {
+                  "t": "Drain out",
+                  "d": "The small chest drain usually comes out once drainage is low, often within the first day or two."
+                },
+                {
+                  "t": "Going home",
+                  "d": "Many people go home within 1 to 3 days, once they walk comfortably and the wound looks healthy."
+                }
+              ]
+            },
+            {
+              "key": "home",
+              "label": "Home",
+              "days": "Weeks 1–4",
+              "fromDay": 3,
+              "milestones": [
+                {
+                  "t": "Watch your wound",
+                  "d": "A quick daily look for redness, swelling, or leaking helps catch problems early. A clinic visit comes within a few weeks."
+                },
+                {
+                  "t": "Lifting",
+                  "d": "Avoid lifting more than about 4.5 kg (10 lb) in the first week. After that, let your pain guide you, and follow your care team's advice."
+                },
+                {
+                  "t": "Energy returns",
+                  "d": "Tiredness for a week or two is common. Short, regular walks are the best medicine."
+                },
+                {
+                  "t": "Driving",
+                  "d": "Usually about 1 month after surgery, once your team agrees."
+                }
+              ]
+            }
+          ]
+        },
+        "overnight": {
+          "preOp": [
+            {
+              "t": "1–2 weeks before",
+              "d": "A pre-admission visit is common: blood tests, an ECG, a chest X-ray, and time with the team to ask your questions."
+            },
+            {
+              "t": "The days before",
+              "d": "Your team will tell you which medicines to keep taking, which to pause, and when. Blood thinners, and some diabetes and weight-loss medicines, often need to be paused several days early. Don't stop aspirin or any blood thinner unless you are told to. Many people are asked to wash with a special antiseptic soap."
+            },
+            {
+              "t": "The night before",
+              "d": "Follow your team's fasting instructions exactly. Often this means nothing to eat after midnight; some teams allow clear drinks until a few hours before. Pack light — the checklists on the Prepare tab cover what really helps."
+            }
+          ],
+          "phases": [
+            {
+              "key": "surgery",
+              "label": "Surgery day",
+              "days": "Day 0",
+              "fromDay": 0,
+              "milestones": [
+                {
+                  "t": "The operation",
+                  "d": "Takes several hours from leaving your room to arriving in intensive care. Your family can ask the team how they'll receive updates."
+                },
+                {
+                  "t": "Waking up",
+                  "d": "You wake in intensive care with a breathing tube, drips, and chest drains in place. Most people remember very little of this part."
+                }
+              ]
+            },
+            {
+              "key": "icu",
+              "label": "Intensive care",
+              "days": "One night",
+              "fromDay": 1,
+              "milestones": [
+                {
+                  "t": "Breathing tube out",
+                  "d": "Usually removed within hours, once you're awake and breathing well on your own."
+                },
+                {
+                  "t": "First time up",
+                  "d": "Often the day after surgery: sitting on the edge of the bed, then a chair."
+                },
+                {
+                  "t": "Fewer lines and drips",
+                  "d": "Monitors and drips come away one by one as your heart settles."
+                },
+                {
+                  "t": "Feeling foggy",
+                  "d": "Vivid dreams or mild confusion are common for a day or two, and they pass."
+                }
+              ]
+            },
+            {
+              "key": "ward",
+              "label": "On the ward",
+              "days": "Days 2–6",
+              "fromDay": 2,
+              "milestones": [
+                {
+                  "t": "Transfer to the ward",
+                  "d": "Once your rhythm and breathing are stable, you move to a regular room."
+                },
+                {
+                  "t": "Drains and wires out",
+                  "d": "Chest drains usually come out once drainage is low; temporary pacing wires once your rhythm is steady."
+                },
+                {
+                  "t": "Walking further",
+                  "d": "A little more each day, with breathing exercises from the physiotherapist."
+                },
+                {
+                  "t": "Planning for home",
+                  "d": "Wound checks, medicine adjustments, and your discharge plan come together. Most people are in hospital for 3 to 6 days in total, including the night in intensive care."
+                }
+              ]
+            },
+            {
+              "key": "home",
+              "label": "Home",
+              "days": "Weeks 1–6",
+              "fromDay": 7,
+              "milestones": [
+                {
+                  "t": "Energy returns slowly",
+                  "d": "Tiredness for several weeks is common. Short, regular walks are the best medicine."
+                },
+                {
+                  "t": "Protect your incision",
+                  "d": "Avoid heavy lifting, pushing, or pulling while things heal — often about 6 weeks for a breastbone incision, less for smaller ones. Your team will say what's right for you."
+                },
+                {
+                  "t": "Watch your wounds",
+                  "d": "A quick daily look for redness, swelling, or leaking helps catch problems early."
+                },
+                {
+                  "t": "Follow-up and rehab",
+                  "d": "A clinic visit comes within a few weeks. Ask about cardiac rehabilitation — it genuinely speeds recovery."
+                }
+              ]
+            }
+          ]
+        },
         "open": {
           "preOp": [
             {
@@ -2758,7 +2989,7 @@
             {
               "key": "home",
               "label": "Home",
-              "days": "Weeks 2–8",
+              "days": "Weeks 1–8",
               "fromDay": 8,
               "milestones": [
                 {
@@ -2776,80 +3007,6 @@
                 {
                   "t": "Follow-up and rehab",
                   "d": "A clinic visit comes within a few weeks. Ask about cardiac rehabilitation — it genuinely speeds recovery."
-                }
-              ]
-            }
-          ]
-        },
-        "catheter": {
-          "preOp": [
-            {
-              "t": "Before the procedure",
-              "d": "A planning visit is common: blood tests, an ECG, and often a CT scan. The team confirms which medicines to take on the day."
-            },
-            {
-              "t": "The night before",
-              "d": "Usually nothing to eat for some hours beforehand — your team gives you exact times."
-            },
-            {
-              "t": "Practical things",
-              "d": "Arrange a ride home and, ideally, someone to stay with you the first night."
-            }
-          ],
-          "phases": [
-            {
-              "key": "surgery",
-              "label": "Procedure day",
-              "days": "Day 0",
-              "fromDay": 0,
-              "milestones": [
-                {
-                  "t": "The procedure",
-                  "d": "Most often done through a vessel at the groin, usually with sedation rather than a general anaesthetic. It takes one to a few hours."
-                },
-                {
-                  "t": "Lying flat",
-                  "d": "You rest flat for a few hours afterwards so the entry point can seal."
-                }
-              ]
-            },
-            {
-              "key": "ward",
-              "label": "In hospital",
-              "days": "Days 0–2",
-              "fromDay": 1,
-              "milestones": [
-                {
-                  "t": "Up quickly",
-                  "d": "Usually walking the same evening or the next morning."
-                },
-                {
-                  "t": "Checks",
-                  "d": "The team watches your heart rhythm and the entry point; an ultrasound of the heart is common before you leave."
-                },
-                {
-                  "t": "Going home",
-                  "d": "Many people go home the next day or the day after."
-                }
-              ]
-            },
-            {
-              "key": "home",
-              "label": "Home",
-              "days": "Weeks 1–2",
-              "fromDay": 2,
-              "milestones": [
-                {
-                  "t": "The entry point",
-                  "d": "A groin bruise is common and fades over a week or two. Avoid heavy lifting for about a week."
-                },
-                {
-                  "t": "Back to your routine",
-                  "d": "Most people return to usual activities within days — your team will talk to you about driving."
-                },
-                {
-                  "t": "Follow-up",
-                  "d": "A clinic visit, often with a heart ultrasound, in the first weeks."
                 }
               ]
             }
@@ -2938,7 +3095,7 @@
             {
               "key": "home",
               "label": "Home",
-              "days": "Weeks 3–12",
+              "days": "Weeks 1–12",
               "fromDay": 15,
               "milestones": [
                 {
@@ -2996,7 +3153,7 @@
             {
               "key": "icu",
               "label": "Intensive care",
-              "days": "Days and sometimes longer",
+              "days": "Usually 2 to 7 days",
               "fromDay": 1,
               "milestones": [
                 {
@@ -3005,7 +3162,7 @@
                 },
                 {
                   "t": "How long this lasts",
-                  "d": "This stage varies a great deal from one person to the next, and a longer stay does not mean something has gone wrong."
+                  "d": "Most people spend 2 to 7 days in intensive care. This varies from one person to the next, and a longer stay does not mean something has gone wrong."
                 },
                 {
                   "t": "Fewer lines and drips",
@@ -3016,8 +3173,8 @@
             {
               "key": "ward",
               "label": "On the ward",
-              "days": "Once you are steadier",
-              "fromDay": 4,
+              "days": "Until day 14 to 21",
+              "fromDay": 8,
               "milestones": [
                 {
                   "t": "Walking further",
@@ -3029,7 +3186,7 @@
                 },
                 {
                   "t": "Planning for home",
-                  "d": "Wound checks, medicine adjustments, and your discharge plan come together."
+                  "d": "Wound checks, medicine adjustments, and your discharge plan come together. The whole hospital stay is usually 14 to 21 days, intensive care included."
                 }
               ]
             },
@@ -3037,7 +3194,7 @@
               "key": "home",
               "label": "Home",
               "days": "Months, and varies widely",
-              "fromDay": 29,
+              "fromDay": 22,
               "milestones": [
                 {
                   "t": "Energy returns slowly",
@@ -3058,91 +3215,14 @@
               ]
             }
           ]
-        },
-        "short": {
-          "preOp": [
-            {
-              "t": "1–2 weeks before",
-              "d": "A pre-admission visit is common: blood tests, an ECG, a chest X-ray, and time with the team to ask your questions."
-            },
-            {
-              "t": "The days before",
-              "d": "Your team will tell you which medicines to keep taking, which to pause, and when. Blood thinners, and some diabetes and weight-loss medicines, often need to be paused several days early. Don't stop aspirin or any blood thinner unless you are told to. Many people are asked to wash with a special antiseptic soap."
-            },
-            {
-              "t": "The night before",
-              "d": "Follow your team's fasting instructions exactly. Often this means nothing to eat after midnight; some teams allow clear drinks until a few hours before. Pack light, and arrange a ride home and someone to stay with you for the first days."
-            }
-          ],
-          "phases": [
-            {
-              "key": "surgery",
-              "label": "Surgery day",
-              "days": "Day 0",
-              "fromDay": 0,
-              "milestones": [
-                {
-                  "t": "The operation",
-                  "d": "Done through one or more small incisions between the ribs, and takes one to a few hours. Your family can ask the team how they'll receive updates."
-                },
-                {
-                  "t": "Waking up",
-                  "d": "The breathing tube is often removed in the operating room. Many people spend the first night in intensive care or a recovery unit, with a small chest drain in place."
-                }
-              ]
-            },
-            {
-              "key": "ward",
-              "label": "On the ward",
-              "days": "Days 1–2",
-              "fromDay": 1,
-              "milestones": [
-                {
-                  "t": "Up and walking",
-                  "d": "Walking often starts the day after surgery, a little more each time, with breathing exercises."
-                },
-                {
-                  "t": "Drain out",
-                  "d": "The small chest drain usually comes out once drainage is low, often within the first day or two."
-                },
-                {
-                  "t": "Going home",
-                  "d": "Many people go home within 1 to 3 days, once they walk comfortably and the wound looks healthy."
-                }
-              ]
-            },
-            {
-              "key": "home",
-              "label": "Home",
-              "days": "Weeks 1–4",
-              "fromDay": 3,
-              "milestones": [
-                {
-                  "t": "Energy returns",
-                  "d": "Tiredness for a week or two is common. Short, regular walks are the best medicine."
-                },
-                {
-                  "t": "Lifting limits",
-                  "d": "The incision is smaller than a breastbone incision, so lifting limits are shorter — often 2 to 4 weeks. Your team will say what's right for you."
-                },
-                {
-                  "t": "Driving",
-                  "d": "Usually about 1 month after surgery, once your team agrees."
-                },
-                {
-                  "t": "Watch your wound",
-                  "d": "A quick daily look for redness, swelling, or leaking helps catch problems early. A clinic visit comes within a few weeks."
-                }
-              ]
-            }
-          ]
         }
       },
       "beyondTitle": "Past the end of this guide",
       "beyondBody": "The timelines in this app cover the first months after surgery, and your recovery has moved beyond them. Your own team is the right place for questions from here. If the date above is wrong, change it.",
       "staleOverride": "You set your stage yourself {n} days ago. Is it still where you are?",
       "staleKeep": "Yes, still right",
-      "staleAuto": "Follow my surgery date"
+      "staleAuto": "Follow my surgery date",
+      "waitHeading": "While you wait for a heart"
     },
     "sources": {
       "title": "Sources",
@@ -3150,7 +3230,7 @@
       "sectionTitle": "Sources for this page",
       "allLink": "All sources",
       "calcTitle": "How the app uses your surgery date",
-      "calcBody": "The app does no medical calculation. If you enter a surgery date, it only counts calendar days from it: the day of surgery is day 0, days 1 to 6 fall in week 1 of recovery, days 7 to 13 in week 2, and so on. Before surgery, it counts the days remaining. That count is then placed on the typical timeline of the guide you bookmarked — the hospital stages and recovery weeks, which come from the sources on this page. It is not a prediction of your own recovery, and you can set your stage yourself on My path.",
+      "calcBody": "The app does no medical calculation. If you enter a surgery date, it counts calendar days: the days remaining before surgery, then the days after it, with the day of surgery as day 0. That count is placed on the typical hospital stages for the operation you bookmarked, which come from the sources on this page. Weeks are counted from discharge: week 1 is your first week at home. The app does not know the day you went home, so it uses the usual length of stay for your operation. If you go home earlier or later, set your stage on My path; when you choose Home, week 1 starts that day. It is not a prediction of your own recovery.",
       "groups": [
         {
           "title": "Clinical practice guidelines and studies",
@@ -3449,9 +3529,9 @@
         },
         {
           "id": "p-recovery",
-          "title": "Recovering from cardiac surgery",
+          "title": "Recovering from your heart surgery",
           "publisher": "University of Ottawa Heart Institute",
-          "url": "https://www.ottawaheart.ca/patients-and-visitors/tools-and-resources/patient-guides/recovering-cardiac-surgery"
+          "url": "https://www.ottawaheart.ca/patients-and-visitors/tools-and-resources/patient-guides/recovering-your-heart-surgery"
         },
         {
           "id": "p-coming-home",
@@ -3536,11 +3616,39 @@
         "p-prep-nhlbi",
         "p-smoking"
       ]
+    },
+    "habits": {
+      "title": "Smoking and alcohol before surgery",
+      "intro": "Stopping smoking and alcohol is one of the most useful things you can do to get ready for heart surgery. It can be hard, and you don't have to do it alone.",
+      "items": [
+        {
+          "t": "If you drink every day",
+          "d": "Don't stop suddenly. It can be dangerous. Tell your care team first, so they can help you stop safely."
+        },
+        {
+          "t": "When to stop",
+          "d": "If your surgery is planned, try to stop smoking at least 4 weeks before, ideally 8, and stop alcohol 4 weeks before. If your surgery is urgent, there may not be time. Stopping at any point still helps, so talk to your care team about what makes sense for you."
+        },
+        {
+          "t": "Why it matters",
+          "d": "Smoking raises the chance of breathing problems and infection after surgery, and slows wound healing. Alcohol raises the chance of bleeding, infection and confusion."
+        },
+        {
+          "t": "Help exists",
+          "d": "Ask your care team or your family doctor for help to stop. They do this often, and asking early gives you the best chance."
+        }
+      ],
+      "sources": [
+        "p-smoking",
+        "p-prep-nhlbi",
+        "g-eras-2019",
+        "g-eras-sts-2024"
+      ]
     }
   },
   "fr": {
     "site": {
-      "practiceName": "Compagnon du patient — chirurgie cardiaque",
+      "practiceName": "Compagnon chirurgie cardiaque",
       "doctorName": "",
       "tagline": "Chirurgie cardiaque — un guide pour vous et vos proches",
       "intro": "Cette application vous accompagne avant, pendant et après votre chirurgie. Tout est écrit pour vous aider à vous sentir préparé et rassuré.",
@@ -3559,7 +3667,7 @@
       "pinAction": "Épingler cette opération",
       "unpinAction": "Ne plus épingler",
       "disclaimerTitle": "Avant de commencer",
-      "disclaimerBody": "Ceci est une application éducative indépendante, offerte par un tiers. Elle n'est affiliée ni à votre hôpital, ni à votre chirurgien, ni à votre équipe de soins, et rien ici ne constitue un avis médical.\n\nCe que votre propre équipe de soins vous dit passe toujours en premier. Si ses consignes diffèrent de ce que vous lisez ici, suivez votre équipe — et appelez-la pour toute question sur vos soins.\n\nPour toute situation qui semble urgente, composez immédiatement votre numéro d'urgence local.",
+      "disclaimerBody": "Cette application donne de l'information générale sur la chirurgie cardiaque. Elle n'est gérée ni par votre hôpital ni par votre équipe de soins, et elle ne remplace pas leurs conseils. Suivez toujours les consignes de votre équipe de soins.",
       "disclaimerAck": "Je comprends",
       "disclaimerScreenNote": "Chaque convalescence est différente, et le plan de votre équipe de soins passe toujours en premier. Cette page décrit ce qui se passe souvent — pas ce qui vous arrivera.",
       "importantTitle": "Renseignements importants",
@@ -3585,7 +3693,17 @@
       "pinDateSave": "Enregistrer la date",
       "pinDateSkip": "Pas maintenant",
       "getHelp": "Quand consulter",
-      "pinDropped": "Vous pouvez épingler jusqu'à trois opérations. Pour faire de la place, celle-ci a été retirée : {name}."
+      "pinDropped": "Vous pouvez épingler jusqu'à trois opérations. Pour faire de la place, celle-ci a été retirée : {name}.",
+      "privacyLink": "Politique de confidentialité",
+      "privacyURL": "https://steadyhandsoftware.com/apps/patient-companion/fr/confidentialite.html",
+      "sureTitle": "Êtes-vous sûr ?",
+      "clearDateBody": "Votre date de chirurgie et votre position dans Mon parcours seront effacées.",
+      "resetList": "Réinitialiser la liste",
+      "resetListBody": "Tous les éléments de cette liste seront décochés.",
+      "pastDateTitle": "Cette date est passée",
+      "pastDateBody": "Si vous avez déjà eu votre chirurgie, gardez-la. Sinon, choisissez une autre date.",
+      "pastDateKeep": "Garder cette date",
+      "pastDateChange": "Choisir une autre date"
     },
     "chapters": {
       "what": "En quoi ça consiste",
@@ -3607,7 +3725,7 @@
           "Préparer des repas pour la première semaine à la maison",
           "Préparer un coin de repos confortable au rez-de-chaussée",
           "Faire préparer les ordonnances pour après la chirurgie",
-          "Cesser de fumer — même quelques jours aident",
+          "Cesser de fumer, au moins 4 semaines avant si possible, idéalement 8",
           "Suivre exactement les consignes de jeûne de votre équipe",
           "Prendre une douche avec le savon remis",
           "Préparer votre sac d'hôpital (voir la liste)",
@@ -3690,7 +3808,7 @@
               },
               {
                 "t": "Tabac et alcool",
-                "d": "Cessez de fumer le plus tôt possible — même quelques jours aident vos poumons. Pas d'alcool 48 heures avant. Si vous buvez tous les jours, parlez-en d'abord à votre équipe — arrêter d'un coup peut être dangereux, et elle peut vous aider."
+                "d": "Si votre chirurgie est planifiée, essayez de cesser de fumer au moins 4 semaines avant, idéalement 8, et cessez l'alcool 4 semaines avant. Si vous buvez tous les jours, n'arrêtez pas d'un coup : parlez-en d'abord à votre équipe de soins. Plus de détails dans la section ci-dessous."
               },
               {
                 "t": "À apporter",
@@ -3703,10 +3821,6 @@
             "body": "La plupart des gens arrivent tôt le matin. Une infirmière vous accueille, et l'équipe d'anesthésie vous rencontre. On vous installe un soluté, puis on vous conduit au bloc opératoire.",
             "note": "Tout le monde n'arrive pas le matin de la chirurgie. Certaines personnes sont admises la veille — pour des examens, un ajustement des médicaments, ou parce qu'elles habitent loin de l'hôpital — et d'autres sont déjà hospitalisées avant que l'opération soit fixée. Votre équipe vous dira à quelle heure vous présenter ; les heures ci-dessous sont un exemple courant, pas votre horaire.",
             "timeline": [
-              {
-                "time": "6 h",
-                "t": "Arrivée et admission"
-              },
               {
                 "time": "7 h",
                 "t": "Derniers préparatifs, soluté, au revoir à la famille"
@@ -3728,7 +3842,7 @@
                 "t": "La famille reçoit des nouvelles et peut faire une courte visite"
               }
             ],
-            "callout": "Vous ne sentirez rien et ne garderez aucun souvenir de l'opération. L'équipe veille sur vous à chaque instant."
+            "callout": "Vous serez sous anesthésie générale : vous ne sentirez donc pas l'opération, et la plupart des gens n'en gardent aucun souvenir. L'équipe veille sur vous à chaque instant."
           },
           "hospital": {
             "heading": "Votre séjour à l'hôpital",
@@ -3754,7 +3868,7 @@
           },
           "home": {
             "heading": "Les semaines suivantes, à la maison",
-            "body": "La récupération est graduelle. Certaines journées seront meilleures que d'autres — c'est fréquent. La plupart des patients sentent un vrai changement à la 3e semaine et retrouvent leur état habituel vers la 6e.",
+            "body": "La récupération est graduelle. Certaines journées seront meilleures que d'autres — c'est fréquent. La plupart des patients sentent un vrai changement à la 3e semaine et retrouvent peu à peu leurs activités habituelles vers la 6e. La semaine 1 est votre première semaine à la maison.",
             "timeline": [
               {
                 "week": "Semaine 1",
@@ -3793,12 +3907,12 @@
             "body": "La règle la plus importante pendant les six premières semaines : protéger votre sternum. Il a été soigneusement remis en place et doit se ressouder.",
             "rules": [
               {
-                "t": "Ne rien soulever de plus de 5 kg (10 lb)",
-                "d": "Pendant six semaines. C'est à peu près un sac d'épicerie."
+                "t": "Soulever",
+                "d": "Votre équipe de soins vous dira comment protéger votre sternum pendant qu'il guérit. Beaucoup d'équipes demandent de ne pas soulever plus d'environ 4,5 kg (10 lb) pendant 6 semaines. D'autres utilisent une approche appelée Keep Your Move in the Tube (« gardez vos mouvements dans le tube »), qui vous permet d'utiliser vos bras près du corps tant que cela ne fait pas mal. Suivez les conseils de votre propre équipe."
               },
               {
-                "t": "Ne pas pousser ni tirer de portes lourdes",
-                "d": "Laissez les autres ouvrir les portes. Utilisez les deux bras pour les tâches légères."
+                "t": "Portes lourdes",
+                "d": "Beaucoup d'équipes demandent de ne pas pousser ni tirer de portes lourdes au début. Laissez les autres les ouvrir, ou demandez à votre équipe ce qui est sécuritaire. Utilisez les deux bras pour les tâches légères."
               },
               {
                 "t": "Conduire",
@@ -3893,10 +4007,6 @@
             "note": "Tout le monde n'arrive pas le matin de la chirurgie. Certaines personnes sont admises la veille — pour des examens, un ajustement des médicaments, ou parce qu'elles habitent loin de l'hôpital — et d'autres sont déjà hospitalisées avant que l'opération soit fixée. Votre équipe vous dira à quelle heure vous présenter ; les heures ci-dessous sont un exemple courant, pas votre horaire.",
             "timeline": [
               {
-                "time": "6 h",
-                "t": "Arrivée et admission"
-              },
-              {
                 "time": "7 h",
                 "t": "Derniers préparatifs, soluté, au revoir à la famille"
               },
@@ -3917,7 +4027,7 @@
                 "t": "La famille reçoit des nouvelles et peut faire une courte visite"
               }
             ],
-            "callout": "Vous ne sentirez rien et ne garderez aucun souvenir de l'opération. L'équipe veille sur vous à chaque instant."
+            "callout": "Vous serez sous anesthésie générale : vous ne sentirez donc pas l'opération, et la plupart des gens n'en gardent aucun souvenir. L'équipe veille sur vous à chaque instant."
           },
           "hospital": {
             "heading": "Votre séjour à l'hôpital",
@@ -3943,7 +4053,7 @@
           },
           "home": {
             "heading": "Les semaines suivantes, à la maison",
-            "body": "La récupération est graduelle. Certaines journées seront meilleures que d'autres — c'est fréquent. La plupart des patients sentent un vrai changement à la 3e semaine et retrouvent leur état habituel vers la 6e.",
+            "body": "La récupération est graduelle. Certaines journées seront meilleures que d'autres — c'est fréquent. La plupart des patients sentent un vrai changement à la 3e semaine et retrouvent peu à peu leurs activités habituelles vers la 6e. La semaine 1 est votre première semaine à la maison.",
             "timeline": [
               {
                 "week": "Semaine 1",
@@ -3982,12 +4092,12 @@
             "body": "La règle la plus importante pendant les six premières semaines : protéger votre sternum. Il a été soigneusement remis en place et doit se ressouder. Si vous avez reçu une valve mécanique, vous prendrez aussi un anticoagulant (warfarine) à vie.",
             "rules": [
               {
-                "t": "Ne rien soulever de plus de 5 kg (10 lb)",
-                "d": "Pendant six semaines. C'est à peu près un sac d'épicerie."
+                "t": "Soulever",
+                "d": "Votre équipe de soins vous dira comment protéger votre sternum pendant qu'il guérit. Beaucoup d'équipes demandent de ne pas soulever plus d'environ 4,5 kg (10 lb) pendant 6 semaines. D'autres utilisent une approche appelée Keep Your Move in the Tube (« gardez vos mouvements dans le tube »), qui vous permet d'utiliser vos bras près du corps tant que cela ne fait pas mal. Suivez les conseils de votre propre équipe."
               },
               {
-                "t": "Ne pas pousser ni tirer de portes lourdes",
-                "d": "Laissez les autres ouvrir les portes. Utilisez les deux bras pour les tâches légères."
+                "t": "Portes lourdes",
+                "d": "Beaucoup d'équipes demandent de ne pas pousser ni tirer de portes lourdes au début. Laissez les autres les ouvrir, ou demandez à votre équipe ce qui est sécuritaire. Utilisez les deux bras pour les tâches légères."
               },
               {
                 "t": "Conduire",
@@ -4026,7 +4136,7 @@
         "name": "Pontage coronarien minimalement invasif",
         "short": "MICS PAC",
         "lede": "Un pontage réalisé par une petite ouverture entre les côtes — sans ouvrir le sternum.",
-        "duration": "3 à 4 heures",
+        "duration": "Environ 3 heures",
         "stay": "Souvent le congé au jour 1–3",
         "recovery": "3 à 4 semaines à la maison",
         "symbol": "heart.text.square",
@@ -4075,7 +4185,7 @@
               },
               {
                 "t": "Préparation pulmonaire",
-                "d": "Comme le chirurgien travaille près du poumon gauche, cesser de fumer — même quelques jours — aide vraiment."
+                "d": "Comme le chirurgien travaille près du poumon gauche, cesser de fumer aide vraiment. Si votre chirurgie est planifiée, essayez de cesser au moins 4 semaines avant, idéalement 8. Arrêter aide toujours, peu importe le moment."
               },
               {
                 "t": "À apporter",
@@ -4089,10 +4199,6 @@
             "note": "Tout le monde n'arrive pas le matin de la chirurgie. Certaines personnes sont admises la veille — pour des examens, un ajustement des médicaments, ou parce qu'elles habitent loin de l'hôpital — et d'autres sont déjà hospitalisées avant que l'opération soit fixée. Votre équipe vous dira à quelle heure vous présenter ; les heures ci-dessous sont un exemple courant, pas votre horaire.",
             "timeline": [
               {
-                "time": "6 h",
-                "t": "Arrivée et admission"
-              },
-              {
                 "time": "7 h",
                 "t": "Derniers préparatifs, soluté, au revoir à la famille"
               },
@@ -4105,7 +4211,7 @@
                 "t": "Début de la chirurgie"
               },
               {
-                "time": "11 h 30",
+                "time": "11 h",
                 "t": "Chirurgie terminée — transfert aux soins intensifs"
               },
               {
@@ -4113,14 +4219,14 @@
                 "t": "La famille reçoit des nouvelles et peut faire une courte visite"
               }
             ],
-            "callout": "Vous ne sentirez rien et ne garderez aucun souvenir de l'opération. L'équipe veille sur vous à chaque instant."
+            "callout": "Vous serez sous anesthésie générale : vous ne sentirez donc pas l'opération, et la plupart des gens n'en gardent aucun souvenir. L'équipe veille sur vous à chaque instant."
           },
           "hospital": {
             "heading": "Votre séjour à l'hôpital",
-            "body": "Habituellement, 12 à 24 heures aux soins intensifs, puis l'unité de soins. Certaines personnes rentrent à la maison le lendemain de la chirurgie ; la plupart partent au jour 2 ou 3.",
+            "body": "Après la chirurgie, vous allez aux soins intensifs, pour quelques heures ou pour la nuit. La durée dépend de votre état et de l'heure à laquelle votre opération se termine. Vous passez ensuite à l'unité de soins. Certaines personnes rentrent à la maison le lendemain de la chirurgie ; la plupart partent au jour 2 ou 3.",
             "phases": [
               {
-                "t": "Aux soins intensifs (12 à 24 h)",
+                "t": "Aux soins intensifs",
                 "d": "Réveil graduel. Le tube respiratoire est habituellement retiré en salle d'opération — parfois aux soins intensifs peu après. Un petit drain entre les côtes, une sonde urinaire et quelques cathéters veineux."
               },
               {
@@ -4139,7 +4245,7 @@
           },
           "home": {
             "heading": "Les semaines suivantes, à la maison",
-            "body": "La récupération est nettement plus rapide puisque le sternum n'a pas été ouvert. La plupart des patients reprennent leur routine normale dès la 4e semaine.",
+            "body": "La récupération est nettement plus rapide puisque le sternum n'a pas été ouvert. La plupart des patients reprennent leur routine normale dès la 4e semaine. La semaine 1 est votre première semaine à la maison.",
             "timeline": [
               {
                 "week": "Semaine 1",
@@ -4179,7 +4285,7 @@
             "rules": [
               {
                 "t": "Soulever",
-                "d": "Évitez de soulever plus de 10 kg (22 lb) pendant 2 à 3 semaines. Ensuite, selon le confort."
+                "d": "Évitez de soulever plus d'environ 4,5 kg (10 lb) pendant la première semaine. Ensuite, laissez la douleur vous guider et suivez les conseils de votre équipe de soins."
               },
               {
                 "t": "Conduire",
@@ -4212,7 +4318,7 @@
         "short": "Mini-valve",
         "lede": "Réparation ou remplacement valvulaire par une petite incision latérale, sans ouvrir le sternum.",
         "duration": "3 à 5 heures",
-        "stay": "4 à 6 jours à l'hôpital",
+        "stay": "3 à 6 jours, dont une nuit aux soins intensifs",
         "recovery": "4 à 6 semaines à la maison",
         "symbol": "arrow.triangle.branch",
         "category": "mini",
@@ -4276,10 +4382,6 @@
             "note": "Tout le monde n'arrive pas le matin de la chirurgie. Certaines personnes sont admises la veille — pour des examens, un ajustement des médicaments, ou parce qu'elles habitent loin de l'hôpital — et d'autres sont déjà hospitalisées avant que l'opération soit fixée. Votre équipe vous dira à quelle heure vous présenter ; les heures ci-dessous sont un exemple courant, pas votre horaire.",
             "timeline": [
               {
-                "time": "6 h",
-                "t": "Arrivée et admission"
-              },
-              {
                 "time": "7 h",
                 "t": "Derniers préparatifs, soluté, au revoir à la famille"
               },
@@ -4300,14 +4402,14 @@
                 "t": "La famille reçoit des nouvelles et peut faire une courte visite"
               }
             ],
-            "callout": "Vous ne sentirez rien et ne garderez aucun souvenir de l'opération. L'équipe veille sur vous à chaque instant."
+            "callout": "Vous serez sous anesthésie générale : vous ne sentirez donc pas l'opération, et la plupart des gens n'en gardent aucun souvenir. L'équipe veille sur vous à chaque instant."
           },
           "hospital": {
             "heading": "Votre séjour à l'hôpital",
-            "body": "Première nuit aux soins intensifs. La plupart des patients sont transférés dans les 24 heures et rentrent à la maison en 4 à 6 jours.",
+            "body": "La première nuit se passe aux soins intensifs, pour une surveillance étroite. Le reste du séjour se passe à l'unité de soins. La plupart des gens restent à l'hôpital de 3 à 6 jours au total, y compris la nuit aux soins intensifs.",
             "phases": [
               {
-                "t": "Aux soins intensifs (24 premières heures)",
+                "t": "Aux soins intensifs (une nuit)",
                 "d": "Réveil graduel. Le tube respiratoire est habituellement retiré en quelques heures. Un ou deux petits drains entre les côtes."
               },
               {
@@ -4315,7 +4417,7 @@
                 "d": "La marche commence habituellement. Physiothérapie en douceur. Douleur contrôlée. La plupart des drains sont retirés. Si une valve mécanique a été posée, la warfarine est amorcée."
               },
               {
-                "t": "Unité de soins, jours 4 à 5",
+                "t": "Unité de soins, jours 4 à 6",
                 "d": "Marches plus longues, escaliers avec le physiothérapeute, exercices respiratoires. Enseignement sur les soins de la petite incision."
               },
               {
@@ -4326,7 +4428,7 @@
           },
           "home": {
             "heading": "Les semaines suivantes, à la maison",
-            "body": "La récupération est souvent plus rapide qu'après une chirurgie par le sternum, puisque le sternum n'est pas ouvert. La plupart des patients se sentent presque comme avant vers la 4e semaine.",
+            "body": "La récupération est souvent plus rapide qu'après une chirurgie par le sternum, puisque le sternum n'est pas ouvert. La plupart des patients se sentent presque comme avant vers la 4e semaine. La semaine 1 est votre première semaine à la maison.",
             "timeline": [
               {
                 "week": "Semaine 1",
@@ -4398,7 +4500,8 @@
               }
             ]
           }
-        }
+        },
+        "pathway": "overnight"
       },
       {
         "key": "laac",
@@ -4488,7 +4591,7 @@
                 "t": "La famille reçoit des nouvelles ; plusieurs patients sont déjà éveillés et à l'aise"
               }
             ],
-            "callout": "Vous ne sentirez rien et ne garderez aucun souvenir de l'intervention. L'équipe veille sur vous à chaque instant."
+            "callout": "Vous serez sous anesthésie générale : vous ne sentirez donc pas l'opération, et la plupart des gens n'en gardent aucun souvenir. L'équipe veille sur vous à chaque instant."
           },
           "hospital": {
             "heading": "Votre séjour à l'hôpital",
@@ -4514,7 +4617,7 @@
           },
           "home": {
             "heading": "Les semaines suivantes, à la maison",
-            "body": "La récupération est rapide. La plupart des patients se sentent presque comme avant en 2 à 3 semaines.",
+            "body": "La récupération est rapide. La plupart des patients se sentent presque comme avant en 2 à 3 semaines. La semaine 1 est votre première semaine à la maison.",
             "timeline": [
               {
                 "week": "Semaine 1",
@@ -4554,7 +4657,7 @@
             "rules": [
               {
                 "t": "Soulever",
-                "d": "Évitez de soulever plus de 10 kg (22 lb) pendant 2 semaines, ensuite selon le confort."
+                "d": "Évitez de soulever plus d'environ 4,5 kg (10 lb) pendant la première semaine. Ensuite, laissez la douleur vous guider et suivez les conseils de votre équipe de soins."
               },
               {
                 "t": "Conduire",
@@ -4639,7 +4742,7 @@
               },
               {
                 "t": "Tabac et alcool",
-                "d": "Cessez de fumer le plus tôt possible — même quelques jours aident vos poumons. Pas d'alcool 48 heures avant. Si vous buvez tous les jours, parlez-en d'abord à votre équipe — arrêter d'un coup peut être dangereux, et elle peut vous aider."
+                "d": "Si votre chirurgie est planifiée, essayez de cesser de fumer au moins 4 semaines avant, idéalement 8, et cessez l'alcool 4 semaines avant. Si vous buvez tous les jours, n'arrêtez pas d'un coup : parlez-en d'abord à votre équipe de soins. Plus de détails dans la section ci-dessous."
               },
               {
                 "t": "À apporter",
@@ -4652,10 +4755,6 @@
             "body": "La plupart des gens arrivent tôt le matin. Une infirmière vous accueille, et l'équipe d'anesthésie vous rencontre. On vous installe un soluté, puis on vous conduit au bloc opératoire.",
             "note": "Tout le monde n'arrive pas le matin de la chirurgie. Certaines personnes sont admises la veille — pour des examens, un ajustement des médicaments, ou parce qu'elles habitent loin de l'hôpital — et d'autres sont déjà hospitalisées avant que l'opération soit fixée. Votre équipe vous dira à quelle heure vous présenter ; les heures ci-dessous sont un exemple courant, pas votre horaire.",
             "timeline": [
-              {
-                "time": "6 h",
-                "t": "Arrivée et admission"
-              },
               {
                 "time": "7 h",
                 "t": "Derniers préparatifs, soluté, au revoir à la famille"
@@ -4677,7 +4776,7 @@
                 "t": "La famille reçoit des nouvelles et peut faire une courte visite"
               }
             ],
-            "callout": "Vous ne sentirez rien et ne garderez aucun souvenir de l'opération. L'équipe veille sur vous à chaque instant."
+            "callout": "Vous serez sous anesthésie générale : vous ne sentirez donc pas l'opération, et la plupart des gens n'en gardent aucun souvenir. L'équipe veille sur vous à chaque instant."
           },
           "hospital": {
             "heading": "Votre séjour à l'hôpital",
@@ -4703,7 +4802,7 @@
           },
           "home": {
             "heading": "Les semaines suivantes, à la maison",
-            "body": "La récupération est graduelle. Certaines journées seront meilleures que d'autres — c'est fréquent. La plupart des patients sentent un vrai changement à la 3e semaine et se sentent presque comme avant vers la 6e.",
+            "body": "La récupération est graduelle. Certaines journées seront meilleures que d'autres — c'est fréquent. La plupart des patients sentent un vrai changement à la 3e semaine et se sentent presque comme avant vers la 6e. La semaine 1 est votre première semaine à la maison.",
             "timeline": [
               {
                 "week": "Semaine 1",
@@ -4742,12 +4841,12 @@
             "body": "La règle la plus importante pendant les six premières semaines : protéger votre sternum. Il a été soigneusement remis en place et doit se ressouder.",
             "rules": [
               {
-                "t": "Ne rien soulever de plus de 5 kg (10 lb)",
-                "d": "Pendant six semaines. C'est à peu près un sac d'épicerie."
+                "t": "Soulever",
+                "d": "Votre équipe de soins vous dira comment protéger votre sternum pendant qu'il guérit. Beaucoup d'équipes demandent de ne pas soulever plus d'environ 4,5 kg (10 lb) pendant 6 semaines. D'autres utilisent une approche appelée Keep Your Move in the Tube (« gardez vos mouvements dans le tube »), qui vous permet d'utiliser vos bras près du corps tant que cela ne fait pas mal. Suivez les conseils de votre propre équipe."
               },
               {
-                "t": "Ne pas pousser ni tirer de portes lourdes",
-                "d": "Laissez les autres ouvrir les portes. Utilisez les deux bras pour les tâches légères."
+                "t": "Portes lourdes",
+                "d": "Beaucoup d'équipes demandent de ne pas pousser ni tirer de portes lourdes au début. Laissez les autres les ouvrir, ou demandez à votre équipe ce qui est sécuritaire. Utilisez les deux bras pour les tâches légères."
               },
               {
                 "t": "Conduire",
@@ -4850,13 +4949,9 @@
           },
           "day": {
             "heading": "Le jour de votre chirurgie",
-            "body": "Il n'y a habituellement pas d'heure d'arrivée planifiée. Dès que le diagnostic est posé, l'équipe agit rapidement : une infirmière vous installe, l'équipe d'anesthésie vous rencontre, on vous installe un soluté, puis on vous conduit au bloc opératoire.",
+            "body": "La plupart des chirurgies de dissection se font en urgence, souvent peu après votre arrivée à l'hôpital. Dès que le diagnostic est posé, l'équipe agit rapidement : une infirmière vous installe, l'équipe d'anesthésie vous rencontre, on vous installe un soluté, puis on vous conduit au bloc opératoire.",
             "note": "La réparation d'une dissection est habituellement une urgence. La plupart des personnes sont déjà hospitalisées et sont conduites au bloc opératoire dans les heures suivant le diagnostic, plutôt que d'arriver de la maison un matin planifié. Les heures ci-dessous montrent le déroulement de la journée — elles ne correspondront pas aux vôtres.",
             "timeline": [
-              {
-                "time": "6 h",
-                "t": "Arrivée et admission"
-              },
               {
                 "time": "7 h",
                 "t": "Derniers préparatifs, soluté, au revoir à la famille"
@@ -4878,7 +4973,7 @@
                 "t": "La famille reçoit des nouvelles et peut faire une courte visite"
               }
             ],
-            "callout": "Vous ne sentirez rien et ne garderez aucun souvenir de l'opération. L'équipe veille sur vous à chaque instant."
+            "callout": "Vous serez sous anesthésie générale : vous ne sentirez donc pas l'opération, et la plupart des gens n'en gardent aucun souvenir. L'équipe veille sur vous à chaque instant."
           },
           "hospital": {
             "heading": "Votre séjour à l'hôpital",
@@ -4904,7 +4999,7 @@
           },
           "home": {
             "heading": "Les semaines suivantes, à la maison",
-            "body": "Le rétablissement après la réparation d'une dissection est graduel et prend souvent plus de temps qu'après une chirurgie cardiaque planifiée — deux à trois mois, c'est courant. Attendez-vous à de bonnes journées et à d'autres plus difficiles. Se sentir fatigué, anxieux ou déprimé pendant un certain temps est aussi fréquent ; parlez-en à votre équipe si cela ne s'améliore pas.",
+            "body": "Le rétablissement après la réparation d'une dissection est graduel et prend souvent plus de temps qu'après une chirurgie cardiaque planifiée — deux à trois mois, c'est courant. Attendez-vous à de bonnes journées et à d'autres plus difficiles. Se sentir fatigué, anxieux ou déprimé pendant un certain temps est aussi fréquent ; parlez-en à votre équipe si cela ne s'améliore pas. La semaine 1 est votre première semaine à la maison.",
             "timeline": [
               {
                 "week": "Semaines 1 à 2",
@@ -4990,7 +5085,7 @@
         "short": "Fermeture septale",
         "lede": "Fermer un trou entre les deux cavités supérieures du cœur.",
         "duration": "2 à 4 heures",
-        "stay": "3 à 5 jours à l'hôpital",
+        "stay": "3 à 6 jours, dont une nuit aux soins intensifs",
         "recovery": "4 à 6 semaines à la maison",
         "symbol": "circle.grid.cross",
         "category": "open",
@@ -5042,7 +5137,7 @@
               },
               {
                 "t": "Tabac et alcool",
-                "d": "Cessez de fumer le plus tôt possible — même quelques jours aident vos poumons. Pas d'alcool 48 heures avant. Si vous buvez tous les jours, parlez-en d'abord à votre équipe — arrêter d'un coup peut être dangereux, et elle peut vous aider."
+                "d": "Si votre chirurgie est planifiée, essayez de cesser de fumer au moins 4 semaines avant, idéalement 8, et cessez l'alcool 4 semaines avant. Si vous buvez tous les jours, n'arrêtez pas d'un coup : parlez-en d'abord à votre équipe de soins. Plus de détails dans la section ci-dessous."
               },
               {
                 "t": "À apporter",
@@ -5055,10 +5150,6 @@
             "body": "La plupart des gens arrivent tôt le matin. Une infirmière vous accueille, et l'équipe d'anesthésie vous rencontre. On vous installe un soluté, puis on vous conduit au bloc opératoire.",
             "note": "Tout le monde n'arrive pas le matin de la chirurgie. Certaines personnes sont admises la veille — pour des examens, un ajustement des médicaments, ou parce qu'elles habitent loin de l'hôpital — et d'autres sont déjà hospitalisées avant que l'opération soit fixée. Votre équipe vous dira à quelle heure vous présenter ; les heures ci-dessous sont un exemple courant, pas votre horaire.",
             "timeline": [
-              {
-                "time": "6 h",
-                "t": "Arrivée et admission"
-              },
               {
                 "time": "7 h",
                 "t": "Derniers préparatifs, soluté, au revoir à la famille"
@@ -5080,14 +5171,14 @@
                 "t": "La famille reçoit des nouvelles et peut faire une courte visite"
               }
             ],
-            "callout": "Vous ne sentirez rien et ne garderez aucun souvenir de l'opération. L'équipe veille sur vous à chaque instant."
+            "callout": "Vous serez sous anesthésie générale : vous ne sentirez donc pas l'opération, et la plupart des gens n'en gardent aucun souvenir. L'équipe veille sur vous à chaque instant."
           },
           "hospital": {
             "heading": "Votre séjour à l'hôpital",
-            "body": "La première nuit se passe aux soins intensifs, pour une surveillance étroite. La plupart des patients sont transférés à l'unité régulière après 24 à 48 heures.",
+            "body": "La première nuit se passe aux soins intensifs, pour une surveillance étroite. Le reste du séjour se passe à l'unité de soins. La plupart des gens restent à l'hôpital de 3 à 6 jours au total, y compris la nuit aux soins intensifs.",
             "phases": [
               {
-                "t": "Aux soins intensifs (24 premières heures)",
+                "t": "Aux soins intensifs (une nuit)",
                 "d": "Réveil graduel. Le tube respiratoire est habituellement retiré en quelques heures. Vous pourriez avoir plusieurs petits drains et solutés — ils sont retirés un par un dans les jours suivants."
               },
               {
@@ -5106,7 +5197,7 @@
           },
           "home": {
             "heading": "Les semaines suivantes, à la maison",
-            "body": "La récupération est graduelle. Certaines journées seront meilleures que d'autres — c'est fréquent. La plupart des patients sentent un vrai changement à la 3e semaine et retrouvent leur état habituel vers la 6e.",
+            "body": "La récupération est graduelle. Certaines journées seront meilleures que d'autres — c'est fréquent. La plupart des patients sentent un vrai changement à la 3e semaine et retrouvent peu à peu leurs activités habituelles vers la 6e. La semaine 1 est votre première semaine à la maison.",
             "timeline": [
               {
                 "week": "Semaine 1",
@@ -5145,12 +5236,12 @@
             "body": "La règle la plus importante pendant les premières semaines : protéger votre sternum, aussi longtemps que votre équipe le conseille. Il a été soigneusement remis en place et doit se ressouder.",
             "rules": [
               {
-                "t": "Ne rien soulever de plus de 5 kg (10 lb)",
-                "d": "Pendant les premières semaines, aussi longtemps que votre équipe le conseille. C'est à peu près un sac d'épicerie."
+                "t": "Soulever",
+                "d": "Votre équipe de soins vous dira comment protéger votre sternum pendant qu'il guérit. Beaucoup d'équipes demandent de ne pas soulever plus d'environ 4,5 kg (10 lb) pendant 6 semaines. D'autres utilisent une approche appelée Keep Your Move in the Tube (« gardez vos mouvements dans le tube »), qui vous permet d'utiliser vos bras près du corps tant que cela ne fait pas mal. Suivez les conseils de votre propre équipe."
               },
               {
-                "t": "Ne pas pousser ni tirer de portes lourdes",
-                "d": "Laissez les autres ouvrir les portes. Utilisez les deux bras pour les tâches légères."
+                "t": "Portes lourdes",
+                "d": "Beaucoup d'équipes demandent de ne pas pousser ni tirer de portes lourdes au début. Laissez les autres les ouvrir, ou demandez à votre équipe ce qui est sécuritaire. Utilisez les deux bras pour les tâches légères."
               },
               {
                 "t": "Conduire",
@@ -5170,7 +5261,8 @@
               }
             ]
           }
-        }
+        },
+        "pathway": "overnight"
       },
       {
         "key": "maze",
@@ -5230,7 +5322,7 @@
               },
               {
                 "t": "Tabac et alcool",
-                "d": "Cessez de fumer le plus tôt possible — même quelques jours aident vos poumons. Pas d'alcool 48 heures avant. Si vous buvez tous les jours, parlez-en d'abord à votre équipe — arrêter d'un coup peut être dangereux, et elle peut vous aider."
+                "d": "Si votre chirurgie est planifiée, essayez de cesser de fumer au moins 4 semaines avant, idéalement 8, et cessez l'alcool 4 semaines avant. Si vous buvez tous les jours, n'arrêtez pas d'un coup : parlez-en d'abord à votre équipe de soins. Plus de détails dans la section ci-dessous."
               },
               {
                 "t": "À apporter",
@@ -5243,10 +5335,6 @@
             "body": "La plupart des gens arrivent tôt le matin. Une infirmière vous accueille, et l'équipe d'anesthésie vous rencontre. On vous installe un soluté, puis on vous conduit au bloc opératoire.",
             "note": "Tout le monde n'arrive pas le matin de la chirurgie. Certaines personnes sont admises la veille — pour des examens, un ajustement des médicaments, ou parce qu'elles habitent loin de l'hôpital — et d'autres sont déjà hospitalisées avant que l'opération soit fixée. Votre équipe vous dira à quelle heure vous présenter ; les heures ci-dessous sont un exemple courant, pas votre horaire.",
             "timeline": [
-              {
-                "time": "6 h",
-                "t": "Arrivée et admission"
-              },
               {
                 "time": "7 h",
                 "t": "Derniers préparatifs, soluté, au revoir à la famille"
@@ -5268,7 +5356,7 @@
                 "t": "La famille reçoit des nouvelles et peut faire une courte visite"
               }
             ],
-            "callout": "Vous ne sentirez rien et ne garderez aucun souvenir de l'opération. L'équipe veille sur vous à chaque instant."
+            "callout": "Vous serez sous anesthésie générale : vous ne sentirez donc pas l'opération, et la plupart des gens n'en gardent aucun souvenir. L'équipe veille sur vous à chaque instant."
           },
           "hospital": {
             "heading": "Votre séjour à l'hôpital",
@@ -5294,7 +5382,7 @@
           },
           "home": {
             "heading": "Les semaines suivantes, à la maison",
-            "body": "La récupération est graduelle. Certaines journées seront meilleures que d'autres — c'est fréquent. La plupart des patients sentent un vrai changement à la 3e semaine et retrouvent leur état habituel vers la 6e.",
+            "body": "La récupération est graduelle. Certaines journées seront meilleures que d'autres — c'est fréquent. La plupart des patients sentent un vrai changement à la 3e semaine et retrouvent peu à peu leurs activités habituelles vers la 6e. La semaine 1 est votre première semaine à la maison.",
             "timeline": [
               {
                 "week": "Semaine 1",
@@ -5333,12 +5421,12 @@
             "body": "La règle la plus importante pendant les six premières semaines : protéger votre sternum. Il a été soigneusement remis en place et doit se ressouder.",
             "rules": [
               {
-                "t": "Ne rien soulever de plus de 5 kg (10 lb)",
-                "d": "Pendant six semaines. C'est à peu près un sac d'épicerie."
+                "t": "Soulever",
+                "d": "Votre équipe de soins vous dira comment protéger votre sternum pendant qu'il guérit. Beaucoup d'équipes demandent de ne pas soulever plus d'environ 4,5 kg (10 lb) pendant 6 semaines. D'autres utilisent une approche appelée Keep Your Move in the Tube (« gardez vos mouvements dans le tube »), qui vous permet d'utiliser vos bras près du corps tant que cela ne fait pas mal. Suivez les conseils de votre propre équipe."
               },
               {
-                "t": "Ne pas pousser ni tirer de portes lourdes",
-                "d": "Laissez les autres ouvrir les portes. Utilisez les deux bras pour les tâches légères."
+                "t": "Portes lourdes",
+                "d": "Beaucoup d'équipes demandent de ne pas pousser ni tirer de portes lourdes au début. Laissez les autres les ouvrir, ou demandez à votre équipe ce qui est sécuritaire. Utilisez les deux bras pour les tâches légères."
               },
               {
                 "t": "Conduire",
@@ -5421,7 +5509,7 @@
               },
               {
                 "t": "Tabac et alcool",
-                "d": "Cessez de fumer le plus tôt possible — même quelques jours aident vos poumons. Pas d'alcool 48 heures avant. Si vous buvez tous les jours, parlez-en d'abord à votre équipe — arrêter d'un coup peut être dangereux, et elle peut vous aider."
+                "d": "Si votre chirurgie est planifiée, essayez de cesser de fumer au moins 4 semaines avant, idéalement 8, et cessez l'alcool 4 semaines avant. Si vous buvez tous les jours, n'arrêtez pas d'un coup : parlez-en d'abord à votre équipe de soins. Plus de détails dans la section ci-dessous."
               },
               {
                 "t": "À apporter",
@@ -5434,10 +5522,6 @@
             "body": "La plupart des gens arrivent tôt le matin. Une infirmière vous accueille, et l'équipe d'anesthésie vous rencontre. On vous installe un soluté, puis on vous conduit au bloc opératoire.",
             "note": "Tout le monde n'arrive pas le matin de la chirurgie. Certaines personnes sont admises la veille — pour des examens, un ajustement des médicaments, ou parce qu'elles habitent loin de l'hôpital — et d'autres sont déjà hospitalisées avant que l'opération soit fixée. Votre équipe vous dira à quelle heure vous présenter ; les heures ci-dessous sont un exemple courant, pas votre horaire.",
             "timeline": [
-              {
-                "time": "6 h",
-                "t": "Arrivée et admission"
-              },
               {
                 "time": "7 h",
                 "t": "Derniers préparatifs, soluté, au revoir à la famille"
@@ -5459,7 +5543,7 @@
                 "t": "La famille reçoit des nouvelles et peut faire une courte visite"
               }
             ],
-            "callout": "Vous ne sentirez rien et ne garderez aucun souvenir de l'opération. L'équipe veille sur vous à chaque instant."
+            "callout": "Vous serez sous anesthésie générale : vous ne sentirez donc pas l'opération, et la plupart des gens n'en gardent aucun souvenir. L'équipe veille sur vous à chaque instant."
           },
           "hospital": {
             "heading": "Votre séjour à l'hôpital",
@@ -5485,7 +5569,7 @@
           },
           "home": {
             "heading": "Les semaines suivantes, à la maison",
-            "body": "La récupération est graduelle. Certaines journées seront meilleures que d'autres — c'est fréquent. La plupart des patients sentent un vrai changement à la 3e semaine et retrouvent leur état habituel vers la 6e.",
+            "body": "La récupération est graduelle. Certaines journées seront meilleures que d'autres — c'est fréquent. La plupart des patients sentent un vrai changement à la 3e semaine et retrouvent peu à peu leurs activités habituelles vers la 6e. La semaine 1 est votre première semaine à la maison.",
             "timeline": [
               {
                 "week": "Semaine 1",
@@ -5524,12 +5608,12 @@
             "body": "La règle la plus importante pendant les six premières semaines : protéger votre sternum. Il a été soigneusement remis en place et doit se ressouder.",
             "rules": [
               {
-                "t": "Ne rien soulever de plus de 5 kg (10 lb)",
-                "d": "Pendant six semaines. C'est à peu près un sac d'épicerie."
+                "t": "Soulever",
+                "d": "Votre équipe de soins vous dira comment protéger votre sternum pendant qu'il guérit. Beaucoup d'équipes demandent de ne pas soulever plus d'environ 4,5 kg (10 lb) pendant 6 semaines. D'autres utilisent une approche appelée Keep Your Move in the Tube (« gardez vos mouvements dans le tube »), qui vous permet d'utiliser vos bras près du corps tant que cela ne fait pas mal. Suivez les conseils de votre propre équipe."
               },
               {
-                "t": "Ne pas pousser ni tirer de portes lourdes",
-                "d": "Laissez les autres ouvrir les portes. Utilisez les deux bras pour les tâches légères."
+                "t": "Portes lourdes",
+                "d": "Beaucoup d'équipes demandent de ne pas pousser ni tirer de portes lourdes au début. Laissez les autres les ouvrir, ou demandez à votre équipe ce qui est sécuritaire. Utilisez les deux bras pour les tâches légères."
               },
               {
                 "t": "Conduire",
@@ -5557,7 +5641,7 @@
         "short": "Greffe",
         "lede": "Remplacer un cœur défaillant par un cœur sain provenant d'un donneur.",
         "duration": "4 à 6 heures",
-        "stay": "2 à 4 semaines à l'hôpital",
+        "stay": "Habituellement 14 à 21 jours, parfois plus",
         "recovery": "3 à 6 mois à la maison",
         "symbol": "arrow.triangle.2.circlepath",
         "category": "open",
@@ -5619,13 +5703,9 @@
           },
           "day": {
             "heading": "Le jour de votre chirurgie",
-            "body": "Il n'y a pas d'heure d'arrivée fixe — vous venez lorsqu'un cœur de donneur devient disponible. Une infirmière vous accueille, et l'équipe d'anesthésie vous rencontre. On vous installe un soluté, puis on vous conduit au bloc opératoire.",
+            "body": "Lorsqu'un cœur devient disponible, votre équipe de greffe vous appelle et vous dit quand et où vous présenter. Une infirmière vous accueille, et l'équipe d'anesthésie vous rencontre. On vous installe un soluté, puis on vous conduit au bloc opératoire.",
             "note": "Une greffe ne se planifie pas à l'avance. On peut vous appeler à n'importe quelle heure dès qu'un cœur de donneur devient disponible, et beaucoup de personnes attendent déjà à l'hôpital. Les heures ci-dessous montrent l'ordre de la journée, pas l'heure exacte — votre équipe vous dira quand venir et à quelle vitesse.",
             "timeline": [
-              {
-                "time": "6 h",
-                "t": "Arrivée et admission"
-              },
               {
                 "time": "7 h",
                 "t": "Derniers préparatifs, soluté, au revoir à la famille"
@@ -5647,7 +5727,7 @@
                 "t": "La famille reçoit des nouvelles et peut faire une courte visite"
               }
             ],
-            "callout": "Vous ne sentirez rien et ne garderez aucun souvenir de l'opération. L'équipe veille sur vous à chaque instant."
+            "callout": "Vous serez sous anesthésie générale : vous ne sentirez donc pas l'opération, et la plupart des gens n'en gardent aucun souvenir. L'équipe veille sur vous à chaque instant."
           },
           "hospital": {
             "heading": "Votre séjour à l'hôpital",
@@ -5673,7 +5753,7 @@
           },
           "home": {
             "heading": "Les mois suivants, à la maison",
-            "body": "La récupération est plus longue qu'après les autres chirurgies cardiaques et comprend des médicaments antirejet chaque jour et des suivis fréquents. Les progrès arrivent souvent de façon inégale plutôt que régulière — signalez à votre équipe tout ce qui vous inquiète.",
+            "body": "La récupération est plus longue qu'après les autres chirurgies cardiaques et comprend des médicaments antirejet chaque jour et des suivis fréquents. Les progrès arrivent souvent de façon inégale plutôt que régulière — signalez à votre équipe tout ce qui vous inquiète. La semaine 1 est votre première semaine à la maison.",
             "timeline": [
               {
                 "week": "Semaines 1 à 2",
@@ -5718,16 +5798,16 @@
             "body": "Deux choses comptent surtout au début : protéger votre sternum pendant qu'il se consolide, et vous protéger des infections pendant que vos médicaments antirejet sont à leur plus fort.",
             "rules": [
               {
-                "t": "Ne rien soulever de plus de 5 kg (10 lb)",
-                "d": "Pendant six semaines. C'est à peu près un sac d'épicerie."
+                "t": "Soulever",
+                "d": "Votre équipe de soins vous dira comment protéger votre sternum pendant qu'il guérit. Beaucoup d'équipes demandent de ne pas soulever plus d'environ 4,5 kg (10 lb) pendant 6 semaines. D'autres utilisent une approche appelée Keep Your Move in the Tube (« gardez vos mouvements dans le tube »), qui vous permet d'utiliser vos bras près du corps tant que cela ne fait pas mal. Suivez les conseils de votre propre équipe."
               },
               {
-                "t": "Ne pas pousser ni tirer de portes lourdes",
-                "d": "Laissez les autres ouvrir les portes. Utilisez les deux bras pour les tâches légères."
+                "t": "Portes lourdes",
+                "d": "Beaucoup d'équipes demandent de ne pas pousser ni tirer de portes lourdes au début. Laissez les autres les ouvrir, ou demandez à votre équipe ce qui est sécuritaire. Utilisez les deux bras pour les tâches légères."
               },
               {
                 "t": "Infection et rejet",
-                "d": "Votre équipe vous donnera un seuil de fièvre plus bas que d'habitude et une liste de signes à signaler — appelez-la sans tarder si l'un d'eux apparaît. Ne commencez jamais un nouveau médicament (même en vente libre), supplément, produit naturel ou produit à base de pamplemousse sans d'abord vérifier avec elle."
+                "d": "Si votre température augmente, même un peu, appelez votre équipe de greffe sans tarder pour savoir quoi faire. Elle vous remettra aussi une liste d'autres signes à signaler ; appelez-la sans tarder si l'un d'eux apparaît. Ne commencez jamais un nouveau médicament (même en vente libre), supplément, produit naturel ou produit à base de pamplemousse sans d'abord vérifier avec elle."
               },
               {
                 "t": "Conduire",
@@ -5755,7 +5835,7 @@
         "short": "DAVG",
         "lede": "Une petite pompe qui aide un cœur affaibli à faire circuler le sang dans le corps.",
         "duration": "4 à 6 heures",
-        "stay": "Des semaines, parfois plus",
+        "stay": "Habituellement 14 à 21 jours, parfois plus",
         "recovery": "Des mois, très variable",
         "symbol": "bolt.heart.fill",
         "category": "open",
@@ -5807,7 +5887,7 @@
               },
               {
                 "t": "Tabac et alcool",
-                "d": "Cessez de fumer le plus tôt possible — même quelques jours aident vos poumons. Pas d'alcool 48 heures avant. Si vous buvez tous les jours, parlez-en d'abord à votre équipe — arrêter d'un coup peut être dangereux, et elle peut vous aider."
+                "d": "Si votre chirurgie est planifiée, essayez de cesser de fumer au moins 4 semaines avant, idéalement 8, et cessez l'alcool 4 semaines avant. Si vous buvez tous les jours, n'arrêtez pas d'un coup : parlez-en d'abord à votre équipe de soins. Plus de détails dans la section ci-dessous."
               },
               {
                 "t": "À apporter",
@@ -5820,10 +5900,6 @@
             "body": "La plupart des gens arrivent tôt le matin, mais beaucoup sont déjà hospitalisés. Une infirmière vous accueille, et l'équipe d'anesthésie vous rencontre. On vous installe un soluté, puis on vous conduit au bloc opératoire.",
             "note": "Beaucoup de personnes qui reçoivent un DAVG sont déjà hospitalisées, parfois depuis des jours ou des semaines, avec des médicaments qui soutiennent le cœur. Si vous venez de la maison, vous pourriez tout de même être admis la veille. Votre équipe vous dira à quelle heure vous présenter ; les heures ci-dessous sont un exemple courant.",
             "timeline": [
-              {
-                "time": "6 h",
-                "t": "Arrivée et admission"
-              },
               {
                 "time": "7 h",
                 "t": "Derniers préparatifs, soluté, au revoir à la famille"
@@ -5845,7 +5921,7 @@
                 "t": "La famille reçoit des nouvelles et peut faire une courte visite"
               }
             ],
-            "callout": "Vous ne sentirez rien et ne garderez aucun souvenir de l'opération. L'équipe veille sur vous à chaque instant."
+            "callout": "Vous serez sous anesthésie générale : vous ne sentirez donc pas l'opération, et la plupart des gens n'en gardent aucun souvenir. L'équipe veille sur vous à chaque instant."
           },
           "hospital": {
             "heading": "Votre séjour à l'hôpital",
@@ -5871,13 +5947,13 @@
           },
           "home": {
             "heading": "Les semaines suivantes, à la maison",
-            "body": "Rentrer à la maison avec un DAVG implique de nouvelles routines : soins du câble (celui qui traverse la peau), gestion des batteries, et un contact étroit avec votre équipe. La plupart des gens trouvent que cela devient familier, même si cela prend plus de temps pour certains. Les étapes ci-dessous donnent une idée générale, pas un horaire — beaucoup de personnes sont encore à l'hôpital pendant une partie de cette période.",
+            "body": "Rentrer à la maison avec un DAVG implique de nouvelles routines : soins du câble (celui qui traverse la peau), gestion des batteries, et un contact étroit avec votre équipe. La plupart des gens trouvent que cela devient familier, même si cela prend plus de temps pour certains. Les étapes ci-dessous donnent une idée générale, pas un horaire. La semaine 1 est votre première semaine à la maison.",
             "timeline": [
               {
                 "week": "Semaines 1 à 2",
                 "fromWeek": 1,
                 "title": "S'installer",
-                "d": "Si vous êtes à la maison, les premiers jours servent surtout à établir la routine : soins du câble, changement des batteries, et contacts fréquents avec votre équipe. Bien des gens sont encore à l'hôpital à ce stade."
+                "d": "Les premiers jours servent surtout à établir la routine : soins du câble, changement des batteries, et contacts fréquents avec votre équipe."
               },
               {
                 "week": "Semaines 3 à 4",
@@ -5916,16 +5992,20 @@
             "body": "Deux choses comptent surtout dans les premières semaines : protéger votre sternum pendant qu'il se consolide, et protéger votre câble (celui qui traverse la peau), qui ne doit jamais être tiré.",
             "rules": [
               {
-                "t": "Ne rien soulever de plus de 5 kg (10 lb)",
-                "d": "Pendant six semaines. C'est à peu près un sac d'épicerie."
+                "t": "Soulever",
+                "d": "Votre équipe de soins vous dira comment protéger votre sternum pendant qu'il guérit. Beaucoup d'équipes demandent de ne pas soulever plus d'environ 4,5 kg (10 lb) pendant 6 semaines. D'autres utilisent une approche appelée Keep Your Move in the Tube (« gardez vos mouvements dans le tube »), qui vous permet d'utiliser vos bras près du corps tant que cela ne fait pas mal. Suivez les conseils de votre propre équipe."
               },
               {
-                "t": "Ne pas pousser ni tirer de portes lourdes",
-                "d": "Laissez les autres ouvrir les portes. Utilisez les deux bras pour les tâches légères."
+                "t": "Portes lourdes",
+                "d": "Beaucoup d'équipes demandent de ne pas pousser ni tirer de portes lourdes au début. Laissez les autres les ouvrir, ou demandez à votre équipe ce qui est sécuritaire. Utilisez les deux bras pour les tâches légères."
               },
               {
                 "t": "Eau et alimentation électrique",
                 "d": "Ne mettez jamais le contrôleur ou l'appareil dans l'eau — pas de bain, de piscine ni de spa. Prenez une douche seulement quand votre équipe le permet, avec le matériel et la méthode qu'elle vous enseigne. Ayez toujours sur vous des batteries de rechange chargées, et ne débranchez jamais les deux sources d'alimentation en même temps."
+              },
+              {
+                "t": "Médicaments qui éclaircissent le sang",
+                "d": "La plupart des patients prennent de la warfarine (Coumadin), et certains prennent aussi de l'aspirine. Votre équipe de soins décidera quels médicaments qui éclaircissent le sang vous conviennent."
               },
               {
                 "t": "Conduire",
@@ -6004,7 +6084,7 @@
               },
               {
                 "t": "Tabac et alcool",
-                "d": "Cessez de fumer le plus tôt possible — même quelques jours aident vos poumons. Pas d'alcool 48 heures avant. Si vous buvez tous les jours, parlez-en d'abord à votre équipe — arrêter d'un coup peut être dangereux, et elle peut vous aider."
+                "d": "Si votre chirurgie est planifiée, essayez de cesser de fumer au moins 4 semaines avant, idéalement 8, et cessez l'alcool 4 semaines avant. Si vous buvez tous les jours, n'arrêtez pas d'un coup : parlez-en d'abord à votre équipe de soins. Plus de détails dans la section ci-dessous."
               },
               {
                 "t": "À apporter",
@@ -6017,10 +6097,6 @@
             "body": "La plupart des gens arrivent tôt le matin. Une infirmière vous accueille, et l'équipe d'anesthésie vous rencontre. On vous installe un soluté, puis on vous conduit au bloc opératoire.",
             "note": "Tout le monde n'arrive pas le matin de la chirurgie. Certaines personnes sont admises la veille — pour des examens, un ajustement des médicaments, ou parce qu'elles habitent loin de l'hôpital — et d'autres sont déjà hospitalisées avant que l'opération soit fixée. Votre équipe vous dira à quelle heure vous présenter ; les heures ci-dessous sont un exemple courant, pas votre horaire.",
             "timeline": [
-              {
-                "time": "6 h",
-                "t": "Arrivée et admission"
-              },
               {
                 "time": "7 h",
                 "t": "Derniers préparatifs, soluté, au revoir à la famille"
@@ -6042,7 +6118,7 @@
                 "t": "La famille reçoit des nouvelles et peut faire une courte visite"
               }
             ],
-            "callout": "Vous ne sentirez rien et ne garderez aucun souvenir de l'opération. L'équipe veille sur vous à chaque instant."
+            "callout": "Vous serez sous anesthésie générale : vous ne sentirez donc pas l'opération, et la plupart des gens n'en gardent aucun souvenir. L'équipe veille sur vous à chaque instant."
           },
           "hospital": {
             "heading": "Votre séjour à l'hôpital",
@@ -6068,7 +6144,7 @@
           },
           "home": {
             "heading": "Les semaines suivantes, à la maison",
-            "body": "La récupération est graduelle. Certaines journées seront meilleures que d'autres — c'est fréquent. La plupart des patients sentent un vrai changement à la 3e semaine et retrouvent leur état habituel vers la 6e.",
+            "body": "La récupération est graduelle. Certaines journées seront meilleures que d'autres — c'est fréquent. La plupart des patients sentent un vrai changement à la 3e semaine et retrouvent peu à peu leurs activités habituelles vers la 6e. La semaine 1 est votre première semaine à la maison.",
             "timeline": [
               {
                 "week": "Semaine 1",
@@ -6107,12 +6183,12 @@
             "body": "La règle la plus importante pendant les six premières semaines : protéger votre sternum. Il a été soigneusement remis en place et doit se ressouder.",
             "rules": [
               {
-                "t": "Ne rien soulever de plus de 5 kg (10 lb)",
-                "d": "Pendant six semaines. C'est à peu près un sac d'épicerie."
+                "t": "Soulever",
+                "d": "Votre équipe de soins vous dira comment protéger votre sternum pendant qu'il guérit. Beaucoup d'équipes demandent de ne pas soulever plus d'environ 4,5 kg (10 lb) pendant 6 semaines. D'autres utilisent une approche appelée Keep Your Move in the Tube (« gardez vos mouvements dans le tube »), qui vous permet d'utiliser vos bras près du corps tant que cela ne fait pas mal. Suivez les conseils de votre propre équipe."
               },
               {
-                "t": "Ne pas pousser ni tirer de portes lourdes",
-                "d": "Laissez les autres ouvrir les portes. Utilisez les deux bras pour les tâches légères."
+                "t": "Portes lourdes",
+                "d": "Beaucoup d'équipes demandent de ne pas pousser ni tirer de portes lourdes au début. Laissez les autres les ouvrir, ou demandez à votre équipe ce qui est sécuritaire. Utilisez les deux bras pour les tâches légères."
               },
               {
                 "t": "Conduire",
@@ -6150,12 +6226,12 @@
           "Douleur soudaine, intense ou comme une déchirure, dans la poitrine, le dos ou le ventre",
           "Essoufflement soudain ou grave",
           "Évanouissement, ou sensation d'être sur le point de perdre connaissance",
-          "Signes d'un AVC — visage qui s'affaisse, faiblesse ou engourdissement d'un côté du corps, difficulté à parler ou à comprendre, perte soudaine de la vue ou de l'équilibre",
+          "Signes d'un AVC — confusion soudaine, visage qui s'affaisse, faiblesse ou engourdissement d'un côté du corps, difficulté à parler ou à comprendre, perte soudaine de la vue ou de l'équilibre",
           "Un mal de tête soudain et intense, ou un coup à la tête si vous prenez un médicament qui éclaircit le sang (anticoagulant ou antiplaquettaire)",
           "Une plaie qui s'ouvre soudainement, ou un saignement abondant qui ne s'arrête pas",
           "Cracher du sang",
           "Un cœur qui bat très vite ou fort, avec étourdissement ou douleur thoracique",
-          "Des pensées de vous faire du mal, ou de mettre fin à vos jours"
+          "Des pensées de vous faire du mal, ou de mettre fin à vos jours : appelez le 911 ou le 9-8-8 (Ligne d'aide en cas de crise de suicide, Canada et États-Unis)"
         ]
       },
       "urgent": {
@@ -6163,6 +6239,7 @@
         "note": "Utilisez les numéros de téléphone que votre équipe de soins vous a remis, ou ceux de votre médecin de famille — selon ce qui convient à votre préoccupation. Si vous ne pouvez joindre personne et que vous êtes inquiet, rendez-vous à l'urgence la plus proche, ou composez votre numéro d'urgence local si cela ne peut pas attendre.",
         "signs": [
           "Une fièvre supérieure à 38 °C (100,4 °F), ou des frissons intenses (tremblements)",
+          "Si vous avez eu une greffe cardiaque, appelez votre équipe de greffe dès que votre température monte, même un peu",
           "Rougeur, enflure, chaleur ou écoulement croissants au niveau d'une incision",
           "Une incision qui commence à s'ouvrir, ou un écoulement nouveau ou qui augmente",
           "Une sensation de claquement ou de mouvement dans le sternum, surtout avec de la douleur ou un écoulement de la plaie",
@@ -6173,7 +6250,7 @@
           "Un rythme cardiaque nouveau, irrégulier, rapide ou très lent",
           "Une douleur que vos médicaments prescrits ne contrôlent plus",
           "Des nausées ou vomissements persistants, ou l'incapacité de garder les liquides ou les médicaments",
-          "Une confusion nouvelle ou une somnolence inhabituelle",
+          "Une confusion qui s'installe peu à peu, ou une somnolence inhabituelle",
           "Une humeur basse ou une anxiété qui ne s'atténue pas après les premières semaines, ou qui s'aggrave"
         ]
       },
@@ -6190,6 +6267,10 @@
           "Constipation, souvent causée par les médicaments contre la douleur",
           "Une légère enflure, des ecchymoses ou un engourdissement de la jambe d'où une veine a été prélevée"
         ]
+      },
+      "lvad": {
+        "label": "Si vous avez un DAVG (LVAD)",
+        "body": "Si vous avez un DAVG, appelez votre équipe DAVG sans tarder si votre contrôleur déclenche une alarme, si l'alimentation électrique est coupée, ou si le point de sortie du câble saigne, coule ou est rouge. Si vous perdez connaissance, avez une douleur à la poitrine ou n'arrivez pas à respirer, appelez le 911."
       }
     },
     "path": {
@@ -6211,9 +6292,267 @@
       "teamNote": "Chaque convalescence est différente, et le plan de votre équipe de soins passe toujours en premier. Cette page décrit ce qui se passe souvent — pas ce qui vous arrivera.",
       "redFlags": "Reconnaître les signes d'alerte",
       "dayLine": "Jour {n} après la chirurgie",
-      "weekLine": "Semaine {n}",
+      "weekLine": "Semaine {n} à la maison",
       "surgeryDayLine": "C'est le jour de la chirurgie",
       "pathways": {
+        "catheter": {
+          "preOp": [
+            {
+              "t": "Avant l'intervention",
+              "d": "Une visite de planification est fréquente : prises de sang, ECG et souvent un scan (CT). L'équipe confirme quels médicaments prendre le jour même."
+            },
+            {
+              "t": "La veille",
+              "d": "Habituellement à jeun quelques heures avant — votre équipe vous donnera les heures exactes."
+            },
+            {
+              "t": "Côté pratique",
+              "d": "Prévoyez un transport pour le retour et, idéalement, quelqu'un avec vous la première nuit."
+            }
+          ],
+          "phases": [
+            {
+              "key": "surgery",
+              "label": "Jour de l'intervention",
+              "days": "Jour 0",
+              "fromDay": 0,
+              "milestones": [
+                {
+                  "t": "L'intervention",
+                  "d": "Le plus souvent par un vaisseau à l'aine, généralement sous sédation plutôt que sous anesthésie générale. Elle dure d'une à quelques heures."
+                },
+                {
+                  "t": "Rester allongé",
+                  "d": "Vous restez à plat quelques heures pour laisser le point d'entrée se refermer."
+                }
+              ]
+            },
+            {
+              "key": "ward",
+              "label": "À l'hôpital",
+              "days": "Jours 0–2",
+              "fromDay": 1,
+              "milestones": [
+                {
+                  "t": "Debout rapidement",
+                  "d": "Habituellement le soir même ou le lendemain matin."
+                },
+                {
+                  "t": "Vérifications",
+                  "d": "L'équipe surveille votre rythme cardiaque et le point d'entrée ; une échographie du cœur est fréquente avant le départ."
+                },
+                {
+                  "t": "Retour à la maison",
+                  "d": "Beaucoup de gens rentrent le lendemain ou le surlendemain."
+                }
+              ]
+            },
+            {
+              "key": "home",
+              "label": "À la maison",
+              "days": "Semaines 1–2",
+              "fromDay": 2,
+              "milestones": [
+                {
+                  "t": "Le point d'entrée",
+                  "d": "Un bleu à l'aine est fréquent et s'estompe en une à deux semaines. Évitez les charges lourdes environ une semaine."
+                },
+                {
+                  "t": "Reprendre le quotidien",
+                  "d": "La plupart des gens reprennent leurs activités en quelques jours — votre équipe vous parlera de la conduite."
+                },
+                {
+                  "t": "Suivi",
+                  "d": "Une visite en clinique, souvent avec échographie, dans les premières semaines."
+                }
+              ]
+            }
+          ]
+        },
+        "short": {
+          "preOp": [
+            {
+              "t": "1 à 2 semaines avant",
+              "d": "Une visite de préadmission est fréquente : prises de sang, ECG, radiographie des poumons, et du temps avec l'équipe pour poser vos questions."
+            },
+            {
+              "t": "Les jours précédents",
+              "d": "Votre équipe vous dira quels médicaments continuer, lesquels suspendre, et à quel moment. Les médicaments qui éclaircissent le sang (anticoagulants ou antiplaquettaires) et certains médicaments contre le diabète ou pour la perte de poids doivent souvent être suspendus plusieurs jours à l'avance. N'arrêtez pas l'aspirine ni un médicament qui éclaircit le sang sans qu'on vous l'ait demandé. On demande souvent de se laver avec un savon antiseptique spécial."
+            },
+            {
+              "t": "La veille",
+              "d": "Suivez exactement les consignes de jeûne de votre équipe. Souvent, rien à manger après minuit ; certaines équipes permettent des liquides clairs jusqu'à quelques heures avant. Prévoyez un bagage léger, quelqu'un pour vous ramener à la maison et une personne pour rester avec vous les premiers jours."
+            }
+          ],
+          "phases": [
+            {
+              "key": "surgery",
+              "label": "Jour de la chirurgie",
+              "days": "Jour 0",
+              "fromDay": 0,
+              "milestones": [
+                {
+                  "t": "L'opération",
+                  "d": "Elle se fait par une ou plusieurs petites incisions entre les côtes, et dure d'une à quelques heures. Vos proches peuvent demander à l'équipe comment ils recevront des nouvelles."
+                },
+                {
+                  "t": "Le réveil",
+                  "d": "Le tube respiratoire est souvent retiré au bloc opératoire. Beaucoup de gens passent la première nuit aux soins intensifs ou en salle de réveil, avec un petit drain thoracique."
+                }
+              ]
+            },
+            {
+              "key": "ward",
+              "label": "À l'unité de soins",
+              "days": "Jours 1 et 2",
+              "fromDay": 1,
+              "milestones": [
+                {
+                  "t": "Debout et en marche",
+                  "d": "La marche commence souvent le lendemain de la chirurgie, un peu plus chaque fois, avec des exercices respiratoires."
+                },
+                {
+                  "t": "Retrait du drain",
+                  "d": "Le petit drain thoracique est habituellement retiré quand l'écoulement diminue, souvent dans les premiers jours."
+                },
+                {
+                  "t": "Le retour à la maison",
+                  "d": "Beaucoup de gens rentrent à la maison en 1 à 3 jours, une fois qu'ils marchent sans difficulté et que la plaie est saine."
+                }
+              ]
+            },
+            {
+              "key": "home",
+              "label": "À la maison",
+              "days": "Semaines 1 à 4",
+              "fromDay": 3,
+              "milestones": [
+                {
+                  "t": "Surveillez votre plaie",
+                  "d": "Un coup d'œil quotidien — rougeur, enflure, écoulement — permet d'agir tôt. Une visite de suivi a lieu dans les semaines qui suivent."
+                },
+                {
+                  "t": "Soulever",
+                  "d": "Évitez de soulever plus d'environ 4,5 kg (10 lb) pendant la première semaine. Ensuite, laissez la douleur vous guider et suivez les conseils de votre équipe de soins."
+                },
+                {
+                  "t": "L'énergie revient",
+                  "d": "La fatigue pendant une semaine ou deux est fréquente. De courtes marches régulières sont le meilleur remède."
+                },
+                {
+                  "t": "Conduire",
+                  "d": "Habituellement environ 1 mois après la chirurgie, avec l'accord de votre équipe."
+                }
+              ]
+            }
+          ]
+        },
+        "overnight": {
+          "preOp": [
+            {
+              "t": "1 à 2 semaines avant",
+              "d": "Une visite de préadmission est fréquente : prises de sang, ECG, radiographie des poumons, et du temps avec l'équipe pour poser vos questions."
+            },
+            {
+              "t": "Les jours précédents",
+              "d": "Votre équipe vous dira quels médicaments continuer, lesquels suspendre, et à quel moment. Les médicaments qui éclaircissent le sang (anticoagulants ou antiplaquettaires) et certains médicaments contre le diabète ou pour la perte de poids doivent souvent être suspendus plusieurs jours à l'avance. N'arrêtez pas l'aspirine ni un médicament qui éclaircit le sang sans qu'on vous l'ait demandé. On demande souvent de se laver avec un savon antiseptique spécial."
+            },
+            {
+              "t": "La veille",
+              "d": "Suivez exactement les consignes de jeûne de votre équipe. Souvent, rien à manger après minuit ; certaines équipes permettent des liquides clairs jusqu'à quelques heures avant. Prévoyez un bagage léger — les listes de l'onglet Préparer couvrent l'essentiel."
+            }
+          ],
+          "phases": [
+            {
+              "key": "surgery",
+              "label": "Jour de la chirurgie",
+              "days": "Jour 0",
+              "fromDay": 0,
+              "milestones": [
+                {
+                  "t": "L'opération",
+                  "d": "Elle dure plusieurs heures entre le départ de votre chambre et l'arrivée aux soins intensifs. Vos proches peuvent demander à l'équipe comment ils recevront des nouvelles."
+                },
+                {
+                  "t": "Le réveil",
+                  "d": "Vous vous réveillez aux soins intensifs avec un tube pour respirer, des solutés et des drains. La plupart des gens gardent très peu de souvenirs de cette étape."
+                }
+              ]
+            },
+            {
+              "key": "icu",
+              "label": "Soins intensifs",
+              "days": "Une nuit",
+              "fromDay": 1,
+              "milestones": [
+                {
+                  "t": "Retrait du tube",
+                  "d": "Habituellement retiré en quelques heures, dès que vous êtes réveillé et respirez bien par vous-même."
+                },
+                {
+                  "t": "Premier lever",
+                  "d": "Souvent le lendemain : assis au bord du lit, puis au fauteuil."
+                },
+                {
+                  "t": "Moins de tubulures et de solutés",
+                  "d": "Les moniteurs et les solutés sont retirés un à un à mesure que votre cœur se stabilise."
+                },
+                {
+                  "t": "Esprit embrouillé",
+                  "d": "Des rêves intenses ou une légère confusion sont fréquents un jour ou deux, puis passent."
+                }
+              ]
+            },
+            {
+              "key": "ward",
+              "label": "À l'unité de soins",
+              "days": "Jours 2 à 6",
+              "fromDay": 2,
+              "milestones": [
+                {
+                  "t": "Transfert à l'unité de soins",
+                  "d": "Dès que votre rythme cardiaque et votre respiration sont stables, vous passez dans une chambre régulière."
+                },
+                {
+                  "t": "Retrait des drains et des fils",
+                  "d": "Les drains thoraciques s'enlèvent souvent quand l'écoulement diminue ; les fils de stimulation temporaires, quand le rythme est stable."
+                },
+                {
+                  "t": "Marcher un peu plus loin",
+                  "d": "Un peu plus chaque jour, avec des exercices respiratoires guidés par la physiothérapie."
+                },
+                {
+                  "t": "Préparer le retour",
+                  "d": "Vérification des plaies, ajustement des médicaments et plan de congé se mettent en place. La plupart des gens restent à l'hôpital de 3 à 6 jours au total, y compris la nuit aux soins intensifs."
+                }
+              ]
+            },
+            {
+              "key": "home",
+              "label": "À la maison",
+              "days": "Semaines 1 à 6",
+              "fromDay": 7,
+              "milestones": [
+                {
+                  "t": "L'énergie revient lentement",
+                  "d": "La fatigue pendant plusieurs semaines est fréquente. De courtes marches régulières sont le meilleur remède."
+                },
+                {
+                  "t": "Protégez votre incision",
+                  "d": "Évitez de soulever, pousser ou tirer des charges pendant la guérison — souvent environ 6 semaines pour une incision du sternum, moins pour de petites incisions. Votre équipe précisera."
+                },
+                {
+                  "t": "Surveillez vos plaies",
+                  "d": "Un coup d'œil quotidien — rougeur, enflure, écoulement — permet d'agir tôt."
+                },
+                {
+                  "t": "Suivi et réadaptation",
+                  "d": "Une visite de suivi a lieu dans les semaines qui suivent. Informez-vous sur la réadaptation cardiaque — elle accélère vraiment la récupération."
+                }
+              ]
+            }
+          ]
+        },
         "open": {
           "preOp": [
             {
@@ -6297,7 +6636,7 @@
             {
               "key": "home",
               "label": "À la maison",
-              "days": "Semaines 2 à 8",
+              "days": "Semaines 1 à 8",
               "fromDay": 8,
               "milestones": [
                 {
@@ -6315,80 +6654,6 @@
                 {
                   "t": "Suivi et réadaptation",
                   "d": "Une visite de suivi a lieu dans les semaines qui suivent. Informez-vous sur la réadaptation cardiaque — elle accélère vraiment la récupération."
-                }
-              ]
-            }
-          ]
-        },
-        "catheter": {
-          "preOp": [
-            {
-              "t": "Avant l'intervention",
-              "d": "Une visite de planification est fréquente : prises de sang, ECG et souvent un scan (CT). L'équipe confirme quels médicaments prendre le jour même."
-            },
-            {
-              "t": "La veille",
-              "d": "Habituellement à jeun quelques heures avant — votre équipe vous donnera les heures exactes."
-            },
-            {
-              "t": "Côté pratique",
-              "d": "Prévoyez un transport pour le retour et, idéalement, quelqu'un avec vous la première nuit."
-            }
-          ],
-          "phases": [
-            {
-              "key": "surgery",
-              "label": "Jour de l'intervention",
-              "days": "Jour 0",
-              "fromDay": 0,
-              "milestones": [
-                {
-                  "t": "L'intervention",
-                  "d": "Le plus souvent par un vaisseau à l'aine, généralement sous sédation plutôt que sous anesthésie générale. Elle dure d'une à quelques heures."
-                },
-                {
-                  "t": "Rester allongé",
-                  "d": "Vous restez à plat quelques heures pour laisser le point d'entrée se refermer."
-                }
-              ]
-            },
-            {
-              "key": "ward",
-              "label": "À l'hôpital",
-              "days": "Jours 0–2",
-              "fromDay": 1,
-              "milestones": [
-                {
-                  "t": "Debout rapidement",
-                  "d": "Habituellement le soir même ou le lendemain matin."
-                },
-                {
-                  "t": "Vérifications",
-                  "d": "L'équipe surveille votre rythme cardiaque et le point d'entrée ; une échographie du cœur est fréquente avant le départ."
-                },
-                {
-                  "t": "Retour à la maison",
-                  "d": "Beaucoup de gens rentrent le lendemain ou le surlendemain."
-                }
-              ]
-            },
-            {
-              "key": "home",
-              "label": "À la maison",
-              "days": "Semaines 1–2",
-              "fromDay": 2,
-              "milestones": [
-                {
-                  "t": "Le point d'entrée",
-                  "d": "Un bleu à l'aine est fréquent et s'estompe en une à deux semaines. Évitez les charges lourdes environ une semaine."
-                },
-                {
-                  "t": "Reprendre le quotidien",
-                  "d": "La plupart des gens reprennent leurs activités en quelques jours — votre équipe vous parlera de la conduite."
-                },
-                {
-                  "t": "Suivi",
-                  "d": "Une visite en clinique, souvent avec échographie, dans les premières semaines."
                 }
               ]
             }
@@ -6477,7 +6742,7 @@
             {
               "key": "home",
               "label": "À la maison",
-              "days": "Semaines 3 à 12",
+              "days": "Semaines 1 à 12",
               "fromDay": 15,
               "milestones": [
                 {
@@ -6535,7 +6800,7 @@
             {
               "key": "icu",
               "label": "Soins intensifs",
-              "days": "Des jours, parfois plus",
+              "days": "Habituellement 2 à 7 jours",
               "fromDay": 1,
               "milestones": [
                 {
@@ -6544,7 +6809,7 @@
                 },
                 {
                   "t": "Combien de temps cela dure",
-                  "d": "Cette étape varie beaucoup d'une personne à l'autre, et un séjour plus long ne veut pas dire que quelque chose s'est mal passé."
+                  "d": "La plupart des gens passent de 2 à 7 jours aux soins intensifs. Cela varie d'une personne à l'autre, et un séjour plus long ne veut pas dire que quelque chose s'est mal passé."
                 },
                 {
                   "t": "Moins de tubulures et de solutés",
@@ -6555,8 +6820,8 @@
             {
               "key": "ward",
               "label": "À l'unité de soins",
-              "days": "Une fois plus stable",
-              "fromDay": 4,
+              "days": "Jusqu'au jour 14 à 21",
+              "fromDay": 8,
               "milestones": [
                 {
                   "t": "Marcher un peu plus loin",
@@ -6568,7 +6833,7 @@
                 },
                 {
                   "t": "Préparer le retour",
-                  "d": "Vérification des plaies, ajustement des médicaments et plan de congé se mettent en place."
+                  "d": "Vérification des plaies, ajustement des médicaments et plan de congé se mettent en place. Le séjour complet à l'hôpital dure habituellement de 14 à 21 jours, soins intensifs compris."
                 }
               ]
             },
@@ -6576,7 +6841,7 @@
               "key": "home",
               "label": "À la maison",
               "days": "Des mois, très variable",
-              "fromDay": 29,
+              "fromDay": 22,
               "milestones": [
                 {
                   "t": "L'énergie revient lentement",
@@ -6597,91 +6862,14 @@
               ]
             }
           ]
-        },
-        "short": {
-          "preOp": [
-            {
-              "t": "1 à 2 semaines avant",
-              "d": "Une visite de préadmission est fréquente : prises de sang, ECG, radiographie des poumons, et du temps avec l'équipe pour poser vos questions."
-            },
-            {
-              "t": "Les jours précédents",
-              "d": "Votre équipe vous dira quels médicaments continuer, lesquels suspendre, et à quel moment. Les médicaments qui éclaircissent le sang (anticoagulants ou antiplaquettaires) et certains médicaments contre le diabète ou pour la perte de poids doivent souvent être suspendus plusieurs jours à l'avance. N'arrêtez pas l'aspirine ni un médicament qui éclaircit le sang sans qu'on vous l'ait demandé. On demande souvent de se laver avec un savon antiseptique spécial."
-            },
-            {
-              "t": "La veille",
-              "d": "Suivez exactement les consignes de jeûne de votre équipe. Souvent, rien à manger après minuit ; certaines équipes permettent des liquides clairs jusqu'à quelques heures avant. Prévoyez un bagage léger, quelqu'un pour vous ramener à la maison et une personne pour rester avec vous les premiers jours."
-            }
-          ],
-          "phases": [
-            {
-              "key": "surgery",
-              "label": "Jour de la chirurgie",
-              "days": "Jour 0",
-              "fromDay": 0,
-              "milestones": [
-                {
-                  "t": "L'opération",
-                  "d": "Elle se fait par une ou plusieurs petites incisions entre les côtes, et dure d'une à quelques heures. Vos proches peuvent demander à l'équipe comment ils recevront des nouvelles."
-                },
-                {
-                  "t": "Le réveil",
-                  "d": "Le tube respiratoire est souvent retiré au bloc opératoire. Beaucoup de gens passent la première nuit aux soins intensifs ou en salle de réveil, avec un petit drain thoracique."
-                }
-              ]
-            },
-            {
-              "key": "ward",
-              "label": "À l'unité de soins",
-              "days": "Jours 1 et 2",
-              "fromDay": 1,
-              "milestones": [
-                {
-                  "t": "Debout et en marche",
-                  "d": "La marche commence souvent le lendemain de la chirurgie, un peu plus chaque fois, avec des exercices respiratoires."
-                },
-                {
-                  "t": "Retrait du drain",
-                  "d": "Le petit drain thoracique est habituellement retiré quand l'écoulement diminue, souvent dans les premiers jours."
-                },
-                {
-                  "t": "Le retour à la maison",
-                  "d": "Beaucoup de gens rentrent à la maison en 1 à 3 jours, une fois qu'ils marchent sans difficulté et que la plaie est saine."
-                }
-              ]
-            },
-            {
-              "key": "home",
-              "label": "À la maison",
-              "days": "Semaines 1 à 4",
-              "fromDay": 3,
-              "milestones": [
-                {
-                  "t": "L'énergie revient",
-                  "d": "La fatigue pendant une semaine ou deux est fréquente. De courtes marches régulières sont le meilleur remède."
-                },
-                {
-                  "t": "Limites pour soulever",
-                  "d": "L'incision est plus petite qu'une incision du sternum, donc les limites pour soulever sont plus courtes — souvent 2 à 4 semaines. Votre équipe précisera."
-                },
-                {
-                  "t": "Conduire",
-                  "d": "Habituellement environ 1 mois après la chirurgie, avec l'accord de votre équipe."
-                },
-                {
-                  "t": "Surveillez votre plaie",
-                  "d": "Un coup d'œil quotidien — rougeur, enflure, écoulement — permet d'agir tôt. Une visite de suivi a lieu dans les semaines qui suivent."
-                }
-              ]
-            }
-          ]
         }
       },
       "beyondTitle": "Au-delà de ce guide",
       "beyondBody": "Les étapes de cette application couvrent les premiers mois après la chirurgie, et votre convalescence est maintenant plus avancée. Pour vos questions, votre équipe de soins est la meilleure référence. Si la date ci-dessus est erronée, modifiez-la.",
       "staleOverride": "Vous avez choisi votre étape vous-même il y a {n} jours. Est-ce toujours le cas ?",
       "staleKeep": "Oui, toujours",
-      "staleAuto": "Suivre ma date de chirurgie"
+      "staleAuto": "Suivre ma date de chirurgie",
+      "waitHeading": "En attendant un cœur"
     },
     "sources": {
       "title": "Sources",
@@ -6689,7 +6877,7 @@
       "sectionTitle": "Sources de cette page",
       "allLink": "Toutes les sources",
       "calcTitle": "Comment l'application utilise votre date de chirurgie",
-      "calcBody": "L'application ne fait aucun calcul médical. Si vous entrez une date de chirurgie, elle compte seulement les jours du calendrier à partir de cette date : le jour de l'opération est le jour 0, les jours 1 à 6 correspondent à la semaine 1 de la convalescence, les jours 7 à 13 à la semaine 2, et ainsi de suite. Avant l'opération, elle compte les jours qui restent. Ce compte est ensuite placé sur le parcours habituel du guide que vous avez mis en signet — les étapes à l'hôpital et les semaines de convalescence, tirées des sources de cette page. Ce n'est pas une prédiction de votre propre rétablissement, et vous pouvez indiquer vous-même votre étape dans Mon parcours.",
+      "calcBody": "L'application ne fait aucun calcul médical. Si vous entrez une date de chirurgie, elle compte les jours du calendrier : ceux qui restent avant la chirurgie, puis ceux qui suivent, le jour de l'opération étant le jour 0. Ce compte est placé sur les étapes habituelles à l'hôpital pour l'opération que vous avez épinglée, tirées des sources de cette page. Les semaines se comptent à partir du congé de l'hôpital : la semaine 1 est votre première semaine à la maison. L'application ne connaît pas le jour de votre retour, alors elle utilise la durée habituelle du séjour pour votre opération. Si vous rentrez plus tôt ou plus tard, indiquez votre étape dans Mon parcours ; quand vous choisissez À la maison, la semaine 1 commence ce jour-là. Ce n'est pas une prédiction de votre propre rétablissement.",
       "groups": [
         {
           "title": "Guides de pratique clinique et études",
@@ -6988,9 +7176,9 @@
         },
         {
           "id": "p-recovery",
-          "title": "Rétablissement à la suite d'une intervention chirurgicale cardiaque",
+          "title": "Le rétablissement après une intervention chirurgicale cardiaque",
           "publisher": "Institut de cardiologie de l'Université d'Ottawa",
-          "url": "https://www.ottawaheart.ca/fr/patients-et-visiteurs/outils-et-ressources/guides-l-intention-des-patients/retablissement-la-suite-d-une-intervention-chirurgicale-cardiaque"
+          "url": "https://www.ottawaheart.ca/fr/patients-et-visiteurs/outils-et-ressources/guides-l-intention-des-patients/le-retablissement-apres-une-intervention-chirurgicale-cardiaque"
         },
         {
           "id": "p-coming-home",
@@ -7074,6 +7262,34 @@
         "p-waiting",
         "p-prep-nhlbi",
         "p-smoking"
+      ]
+    },
+    "habits": {
+      "title": "Tabac et alcool avant la chirurgie",
+      "intro": "Cesser de fumer et de boire de l'alcool est l'une des choses les plus utiles à faire pour vous préparer à une chirurgie cardiaque. Cela peut être difficile, et vous n'avez pas à le faire seul.",
+      "items": [
+        {
+          "t": "Si vous buvez tous les jours",
+          "d": "N'arrêtez pas d'un coup. Cela peut être dangereux. Parlez-en d'abord à votre équipe de soins, pour qu'elle vous aide à arrêter en toute sécurité."
+        },
+        {
+          "t": "Quand arrêter",
+          "d": "Si votre chirurgie est planifiée, essayez de cesser de fumer au moins 4 semaines avant, idéalement 8, et cessez l'alcool 4 semaines avant. Si votre chirurgie est urgente, il n'y aura peut-être pas assez de temps. Arrêter aide toujours, peu importe le moment ; parlez à votre équipe de soins de ce qui a du sens pour vous."
+        },
+        {
+          "t": "Pourquoi c'est important",
+          "d": "Le tabac augmente le risque de problèmes respiratoires et d'infection après la chirurgie, et ralentit la guérison des plaies. L'alcool augmente le risque de saignement, d'infection et de confusion."
+        },
+        {
+          "t": "De l'aide existe",
+          "d": "Demandez de l'aide pour arrêter à votre équipe de soins ou à votre médecin de famille. Ils le font souvent, et en parler tôt vous donne les meilleures chances."
+        }
+      ],
+      "sources": [
+        "p-smoking",
+        "p-prep-nhlbi",
+        "g-eras-2019",
+        "g-eras-sts-2024"
       ]
     }
   },

@@ -1,4 +1,4 @@
-// app.js — the web edition of Cardiac Surgery Patient Companion.
+// app.js — the web edition of Cardiac Surgery Companion.
 // Renders the same content.json the iOS app ships, as a read-only guide: the
 // operation guides (with each guide's step-by-step path from surgery to home),
 // checklists, "When to get help" and the sources. The personal tools — surgery
@@ -7,7 +7,7 @@
 // Only the language and the disclaimer acknowledgement are saved (localStorage);
 // the page makes no requests beyond its own files.
 
-import * as L from "./logic.js?v=e8f52868a2";
+import * as L from "./logic.js?v=db68240d64";
 
 // ---------------------------------------------------------------- storage
 // Keys match the app's UserDefaults keys, so the two read the same.
@@ -181,6 +181,8 @@ function opCard(op) {
   </a>`;
 }
 
+const terms = (items) => `<dl class="terms">${items.map((x) => `<div><dt>${esc(x.t)}</dt><dd>${esc(x.d)}</dd></div>`).join("")}</dl>`;
+
 const CHAPTERS = ["what", "why", "before", "day", "hospital", "home", "activity", "path"];
 const chapterLabel = (c) => c === "path" ? W().pathChapter : T().chapters[c];
 
@@ -196,7 +198,6 @@ function pathwayFor(op) {
 function pathChapter(op) {
   const path = T().path, pw = pathwayFor(op);
   if (!pw) return null;
-  const terms = (items) => `<dl class="terms">${items.map((x) => `<div><dt>${esc(x.t)}</dt><dd>${esc(x.d)}</dd></div>`).join("")}</dl>`;
   return `<p class="lede">${esc(W().pathIntro)}</p>
     ${pw.preOp?.length ? `<h3>${esc(path.preOpHeading)}</h3>${terms(pw.preOp)}` : ""}
     <ol class="phases-tl static">${pw.phases.map((ph, i, all) => `<li class="current">
@@ -214,12 +215,12 @@ function viewOperation(key) {
   const d = op.detail, s = site();
   const shell = (i, id, ch, inner) => `<section class="chapter" id="ch-${id}" data-chapter="${id}" aria-labelledby="h-${id}">
       <p class="num">${pad2(i + 1)}</p><h2 id="h-${id}">${esc(ch.heading)}</h2>${inner}</section>`;
-  const terms = (items) => `<dl class="terms">${items.map((x) => `<div><dt>${esc(x.t)}</dt><dd>${esc(x.d)}</dd></div>`).join("")}</dl>`;
 
   const body = {
     what: `<p class="lede">${esc(d.what.body)}</p><p class="lede">${esc(d.what.body2)}</p><div class="callout">${esc(d.what.callout)}</div>`,
     why: `<p class="lede">${esc(d.why.body)}</p><ul class="benefits">${d.why.benefits.map((b) => `<li>${esc(b)}</li>`).join("")}</ul>`,
-    before: `<p class="lede">${esc(d.before.body)}</p>${terms(d.before.items)}`,
+    before: `<p class="lede">${esc(d.before.body)}</p>${terms(d.before.items)}
+      ${t.habits ? `<a class="section-link" href="#/smoking"><span>${esc(t.habits.title)}</span>${ICON.arrow}</a>` : ""}`,
     day: `<p class="lede">${esc(d.day.body)}</p>${d.day.note ? `<p class="quiet">${esc(d.day.note)}</p>` : ""}
       <div class="timeline-day">${d.day.timeline.map((x) => `<div><span class="time">${esc(x.time)}</span><span>${esc(x.t)}</span></div>`).join("")}</div>
       <div class="callout soft">${esc(d.day.callout)}</div>`,
@@ -295,10 +296,25 @@ function viewHelp() {
   const html = `<div class="stack">
     ${appBanner()}
     <div class="section-head"><h1>${esc(c.title)}</h1><p class="lede">${esc(c.intro)}</p></div>
-    ${tier("emergency", c.emergency)}${tier("urgent", c.urgent)}${tier("normal", c.normal)}
+    ${tier("emergency", c.emergency)}
+    ${c.lvad ? `<section class="tier lvad" aria-labelledby="t-lvad"><h2 id="t-lvad">${esc(c.lvad.label)}</h2><p>${esc(c.lvad.body)}</p></section>` : ""}
+    ${tier("urgent", c.urgent)}${tier("normal", c.normal)}
     ${sourcesSection(T().sources?.help)}
     <p class="quiet">${esc(s.footerNote)}</p></div>`;
   return { title: `${s.getHelp} — ${s.practiceName}`, html };
+}
+
+/** The shared smoking and alcohol section, linked from every guide. */
+function viewHabits() {
+  const x = T().habits, s = site();
+  if (!x) return null;
+  const html = `<div class="stack">
+    ${appBanner()}
+    <div class="section-head"><h1>${esc(x.title)}</h1><p class="lede">${esc(x.intro)}</p></div>
+    ${terms(x.items)}
+    ${sourcesSection(x.sources)}
+    <p class="quiet">${esc(s.footerNote)}</p></div>`;
+  return { title: `${x.title} — ${s.practiceName}`, html };
 }
 
 /** Every source, grouped, as in the app's Sources screen. The app's note on
@@ -357,6 +373,7 @@ function measureHeader() {
 function parseRoute() {
   const parts = location.hash.replace(/^#\/?/, "").split("/").filter(Boolean);
   if (parts[0] === "op" && parts[1]) return { tab: "guide", op: parts[1], chapter: parts[2] };
+  if (parts[0] === "smoking") return { tab: "guide", page: "smoking" };
   if (["prepare", "help", "sources"].includes(parts[0])) return { tab: parts[0] };
   return { tab: "guide" };
 }
@@ -367,6 +384,7 @@ let spy = null;
 function render({ keepScroll = false, focusChapter = null } = {}) {
   const route = parseRoute();
   const view = route.op ? viewOperation(route.op)
+    : route.page === "smoking" ? viewHabits()
     : route.tab === "prepare" ? viewPrepare()
     : route.tab === "help" ? viewHelp()
     : route.tab === "sources" ? viewSources()
@@ -489,7 +507,7 @@ document.addEventListener("click", (e) => {
 // ---------------------------------------------------------------- boot
 async function boot() {
   try {
-    const res = await fetch("content.json?v=e8f52868a2", { cache: "no-cache" });
+    const res = await fetch("content.json?v=db68240d64", { cache: "no-cache" });
     content = await res.json();
     if (!content.en || !content.fr) throw new Error("content");
   } catch {

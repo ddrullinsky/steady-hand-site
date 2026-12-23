@@ -7,7 +7,7 @@
 
 export const MAX_PINNED_OPS = 3;
 export const OVERRIDE_RECHECK_DAYS = 7;
-export const PATHWAY_ORDER = ["catheter", "short", "open", "extended", "prolonged"];
+export const PATHWAY_ORDER = ["catheter", "short", "overnight", "open", "extended", "prolonged"];
 const PREFERRED_SECTIONS = ["open", "mini", "catheter"];
 
 // MARK: Dates
@@ -44,10 +44,23 @@ export function daysSinceSurgery(isoDate, now = new Date()) {
   return n >= 0 ? n : null;
 }
 
-/** 1-based recovery week ("week 1" = the first 7 days). */
-export function weeksSinceSurgery(isoDate, now = new Date()) {
-  const d = daysSinceSurgery(isoDate, now);
-  return d == null ? null : Math.floor(d / 7) + 1;
+/** 1-based week at home, counted from discharge ("week 1" = the first week
+ *  home); null before surgery and while in hospital. `homeFromDay` is the day
+ *  the operation's pathway usually reaches home; `stage` and `daysSinceHome`
+ *  are the app's manual position, which the website does not have. */
+export function homeWeek({ days, homeFromDay, stage = null, daysSinceHome = null }) {
+  if (days == null || days <= 0 || homeFromDay == null) return null;
+  if (stage != null && stage !== "home") return null;
+  const atHome = daysSinceHome ?? days - homeFromDay;
+  if (atHome < 0) return stage === "home" ? 1 : null;
+  return Math.floor(atHome / 7) + 1;
+}
+
+/** True when a date about to be saved is before today and is not simply the
+ *  one already saved, so it needs confirming. */
+export function needsPastConfirmation(iso, savedISO = null, now = new Date()) {
+  const d = parseDay(iso);
+  return !!d && daysBetween(now, d) < 0 && iso !== savedISO;
 }
 
 /** Days until a future surgery; null when unset, today, or past. */
@@ -70,13 +83,13 @@ export function recoveryHorizonWeeks(op) {
 }
 
 /** True once the recovery has run past everything the guide describes. */
-export function isPastGuide(op, isoDate, now = new Date()) {
-  const week = weeksSinceSurgery(isoDate, now);
-  if (!op || week == null) return false;
-  return week > recoveryHorizonWeeks(op);
+export function isPastGuide(path, op, isoDate, now = new Date()) {
+  if (!op) return false;
+  const week = homeWeek({ days: daysSinceSurgery(isoDate, now), homeFromDay: homeFromDay(path, [op]) });
+  return week != null && week > recoveryHorizonWeeks(op);
 }
 
-/** Which timeline step a recovery week falls on; null when there's no week. */
+/** Which timeline step a week at home falls on; null when there's no week. */
 export function anchorIndex(week, steps) {
   if (week == null || !steps.length) return null;
   if (steps.some((s) => s.fromWeek != null)) {
@@ -147,6 +160,11 @@ export function pathwayForCombined(path, ops) {
   const key = longestPathwayKey(ops.map((o) => pathwayKey(path, o)));
   if (key == null) return null;
   return path.pathways[key] || path.pathways.open || null;
+}
+
+/** First day after surgery the combined pathway usually reaches home. */
+export function homeFromDay(path, ops) {
+  return pathwayForCombined(path, ops)?.phases.find((p) => p.key === "home")?.fromDay ?? null;
 }
 
 /** Where the calendar alone would put the patient. */
