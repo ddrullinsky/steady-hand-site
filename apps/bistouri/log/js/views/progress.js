@@ -2,7 +2,7 @@
 // category, role and task, achievements and the program's announcements.
 import { h, clear } from '../../shared/util.js';
 import { state, programCases, activeProgram } from '../data.js';
-import { caseStats, achievements } from '../ref.js';
+import { caseStats, achievements, homeServiceName } from '../ref.js';
 import { card, icon, openSheet } from '../ui.js';
 import { achievementGrid, showAchievementDetail, announcementRow, showAnnouncementDetail } from './achievements.js';
 
@@ -33,11 +33,13 @@ function rings(items, size, lineWidth = null) {
   return root;
 }
 
-function bars(title, iconName, rows, color) {
+const bars = (title, iconName, rows, color) => card(title, iconName, barList(rows, color));
+
+function barList(rows, color) {
   const max = Math.max(1, ...rows.map((r) => r.count));
-  return card(title, iconName, h('div', { class: 'bars' }, rows.map((r) => h('div', { class: 'bar-row' },
+  return h('div', { class: 'bars' }, rows.map((r) => h('div', { class: 'bar-row' },
     h('div', { class: 'row-between' }, h('span', { style: { overflow: 'hidden', textOverflow: 'ellipsis', whiteSpace: 'nowrap' } }, r.name), h('b', { class: 'num' }, String(r.count))),
-    h('div', { class: 'bar', style: `--bar-c: ${color}` }, h('i', { style: { width: `${(r.count / max) * 100}%` } }))))));
+    h('div', { class: 'bar', style: `--bar-c: ${color}` }, h('i', { style: { width: `${(r.count / max) * 100}%` } })))));
 }
 
 export function renderProgress(root) {
@@ -46,12 +48,14 @@ export function renderProgress(root) {
   const stats = caseStats(ref, cases);
   const all = achievements(ref, cases);
   const program = activeProgram();
+  const away = stats.offService;
+  const home = homeServiceName(ref, program?.name).toLowerCase();
 
   const pill = (value, label, iconName, coral) => h('div', { class: `pill ${coral ? 'coral' : ''}` }, icon(iconName, 18), h('b', null, String(value)), h('span', { class: 'small muted' }, label));
   const summary = h('section', { class: 'summary' },
     h('div', null,
       h('div', { class: 'total', id: 'total-cases' }, String(stats.total)),
-      h('div', { class: 'small muted', style: { fontWeight: 650 } }, stats.total === 1 ? 'case logged' : 'cases logged'),
+      h('div', { class: 'small muted', style: { fontWeight: 650 } }, away.total ? `${home} ${stats.total === 1 ? 'case' : 'cases'}` : stats.total === 1 ? 'case logged' : 'cases logged'),
       program ? h('div', { class: 'tiny muted' }, program.name) : null),
     h('div', { class: 'pills' },
       pill(stats.thisMonth, 'this month', 'calendar'),
@@ -96,8 +100,13 @@ export function renderProgress(root) {
       : h('p', { class: 'small muted' }, 'No major achievements announced in your program yet. Someone has to go first. The System is watching.'),
     anns.length > 4 ? h('button', { type: 'button', class: 'btn btn-secondary btn-block', onclick: () => openAllAnnouncements(anns) }, 'See all announcements') : null);
 
+  const offServiceCard = away.total ? card('Off service', 'swap', { accessory: `${away.total} ${away.total === 1 ? 'case' : 'cases'}` },
+    barList(away.byService, 'var(--ring-3)'),
+    h('div', { class: 'small muted' }, away.byRole.map((r) => `${r.count} ${r.name.toLowerCase()}`).join(' · ')),
+    h('p', { class: 'tiny muted' }, `Counted apart from your ${home} cases and targets. They do keep your week streak going.`)) : null;
+
   clear(root).append(h('div', { class: 'content stack' },
-    summary, targets,
+    summary, targets, offServiceCard,
     stats.total ? bars('By category', 'list', stats.byCategory, 'var(--ring-1)') : null,
     stats.total ? bars('By role', 'people', stats.byRole, 'var(--ring-3)') : null,
     stats.total && stats.topTasks.length ? bars('Top tasks', 'checklist', stats.topTasks, 'var(--ring-2)') : null,

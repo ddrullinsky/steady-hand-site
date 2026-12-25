@@ -71,7 +71,10 @@ function targetCount(t, cases, ref) {
   return n;
 }
 
-function facts(cases, ref) {
+/** Achievements are about the program's own cases. Cases on other services only keep
+ *  the weekly runs going (same rule in ios/Bistouri/Achievements.swift). */
+function facts(all, ref) {
+  const cases = all.filter((c) => !c.off_service_id);
   const f = {
     total: cases.length, primary: 0, roleCounts: new Map(), weekend: false, nocturnal: false, archaeologist: false,
     backlog: false, backFromTheDead: false, holiday: false, friday13: false, leapDay: false, urgentCount: 0,
@@ -103,11 +106,14 @@ function facts(cases, ref) {
     if (weekday === 5 && d === 13) f.friday13 = true;
     if (m === 2 && d === 29) f.leapDay = true;
     if ([[12, 24], [12, 25], [12, 26], [12, 31], [1, 1]].some(([hm, hd]) => hm === m && hd === d)) f.holiday = true;
-    weeks.add(day - ((weekday + 6) % 7)); // ISO week, starting Monday
     if (c.created_at) {
       if (new Date(c.created_at).getHours() < 5) f.nocturnal = true;
       if (localDayNo(c.created_at) - day >= 30) f.archaeologist = true;
     }
+  }
+  for (const c of all) {
+    const [y, m, d] = c.case_date.split('-').map(Number);
+    weeks.add(dayNo(c.case_date) - ((new Date(Date.UTC(y, m - 1, d)).getUTCDay() + 6) % 7)); // ISO week, starting Monday
   }
   if (ref.primaryRoleID) f.primary = f.roleCounts.get(ref.primaryRoleID) || 0;
   const max = (m) => Math.max(0, ...m.values());
@@ -157,9 +163,10 @@ function facts(cases, ref) {
 }
 
 /** Every achievement the resident can see in the app, with earned and progress. */
-export function residentAchievements(cases, config) {
+export function residentAchievements(all, config) {
   const ref = refData(config);
-  const f = facts(cases, ref);
+  const f = facts(all, ref);
+  const cases = all.filter((c) => !c.off_service_id);
   const out = [];
   const add = (id, earned) => out.push({ ...CATALOGUE.get(id), id, earned: !!earned });
   const count = (id, have, need) => out.push({ ...CATALOGUE.get(id), id, earned: have >= need, have, need });

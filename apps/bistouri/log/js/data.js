@@ -286,8 +286,10 @@ export async function refreshReference(pid) {
   const [epas, program] = await Promise.all([
     sb.from('epas').select('id,code,title,stage,requirement,task_ids,procedure_ids,approach_ids,role_ids,sort_order')
       .eq('program_id', pid).eq('active', true).order('sort_order'),
-    sb.from('programs').select('epa_url,pgy_stages').eq('id', pid),
+    sb.from('programs').select('epa_url,pgy_stages,service_name').eq('id', pid),
   ]);
+  // Off-service lists are extra too: on a failure, keep the copy from last time.
+  const offServices = await fetchOffServices(pid) ?? (await kv.get(`reference:${pid}`))?.offServices ?? [];
   const ref = {
     ...emptyRef(pid),
     sites: sites.data, categories: categories.data, procedures: procedures.data, tasks: tasks.data,
@@ -296,6 +298,7 @@ export async function refreshReference(pid) {
     epas: epas.error ? [] : epas.data,
     epaUrl: program.data?.[0]?.epa_url ?? null,
     pgyStages: program.data?.[0]?.pgy_stages ?? null,
+    offServices, serviceName: program.data?.[0]?.service_name ?? null,
     fetchedAt: Date.now(),
   };
   await kv.set(`reference:${pid}`, ref);
@@ -303,6 +306,27 @@ export async function refreshReference(pid) {
     state.ref = ref;
     changed('reference');
   }
+}
+
+/** The other services residents can log on, each with its procedure list. null: couldn't load. */
+async function fetchOffServices(pid) {
+  const options = await sb.from('off_service_options').select('id,name,active,source_program_id')
+    .eq('program_id', pid).order('sort_order').order('name');
+  if (options.error) return null;
+  if (!options.data.length) return [];
+  const sources = [...new Set(options.data.map((o) => o.source_program_id))];
+  const [cats, procs] = await Promise.all([
+    sb.from('procedure_categories').select('program_id,id,name,sort_order')
+      .in('program_id', sources).eq('active', true).order('sort_order').order('name'),
+    sb.from('procedures').select('program_id,id,category_id,name,sort_order,aliases,asks_detail')
+      .in('program_id', sources).eq('active', true).order('sort_order').order('name').limit(5000),
+  ]);
+  if (cats.error || procs.error) return null;
+  return options.data.map((o) => ({
+    id: o.id, name: o.name, active: o.active,
+    categories: cats.data.filter((c) => c.program_id === o.source_program_id),
+    procedures: procs.data.filter((p) => p.program_id === o.source_program_id),
+  }));
 }
 
 /** Options may be plain strings or {label|value} objects (as ProgramField decodes them). */
@@ -409,6 +433,7 @@ export function payload(c) {
     urgency: c.urgency || null,
     approach_id: c.approach_id || null,
     role_id: c.role_id || null,
+    off_service_id: c.off_service_id || null, // always sent: a missing key keeps the saved one
     field_values: c.field_values || {},
     deleted: !!c.deleted,
     client_updated_at: c.client_updated_at,
@@ -509,7 +534,7 @@ export async function pullAndMerge() {
   const size = 500;
   for (let from = 0; ; from += size) {
     const { data, error } = await sb.from('cases')
-      .select('id,program_id,case_date,site_id,attending_id,attending_name,urgency,approach_id,role_id,field_values,' +
+      .select('id,program_id,case_date,site_id,attending_id,attending_name,urgency,approach_id,role_id,off_service_id,field_values,' +
               'deleted,client_updated_at,created_at,updated_at,case_procedures(procedure_id,detail),case_tasks(task_id,count)')
       .eq('resident_id', uid).order('id').range(from, from + size - 1);
     if (error) {
@@ -530,7 +555,8 @@ export async function pullAndMerge() {
       const localStamp = parseTs(local.client_updated_at) ?? 0;
       // An unsynced local edit that is at least as new wins; it will be pushed.
       if (local.needs_sync && localStamp >= remoteStamp) continue;
-      if (!local.needs_sync && localStamp === remoteStamp) continue;
+      // Same version, unless it was pulled by a build that didn't know about other services.
+      if (!local.needs_sync && localStamp === remoteStamp && (local.off_service_id ?? null) === r.off_service_id) continue;
     } else if (r.deleted) {
       continue;
     }
@@ -546,6 +572,7 @@ export async function pullAndMerge() {
       urgency: r.urgency,
       approach_id: r.approach_id,
       role_id: r.role_id,
+      off_service_id: r.off_service_id,
       field_values: r.field_values || {},
       deleted: r.deleted,
       procedure_ids: (r.case_procedures || []).map((p) => p.procedure_id),

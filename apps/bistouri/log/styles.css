@@ -22,6 +22,9 @@
   --accent: #f9735b;
   --accent-soft: #fdebe6;
   --accent-ink: #b8432d;
+  --service-fill: #4f52d6;
+  --service-ink: #3f41b5;
+  --service-soft: #ecedfd;
 
   --warn: #a45a06;
   --warn-soft: #fcf0dc;
@@ -67,6 +70,8 @@
     --accent: #f9735b;
     --accent-soft: #3a211b;
     --accent-ink: #ff9a85;
+    --service-ink: #b0b3ff;
+    --service-soft: #2e2e5c;
 
     --warn: #f0b35a;
     --warn-soft: #33281a;
@@ -238,11 +243,20 @@ label.lbl { font-weight: 600; font-size: 15px; }
 }
 .chip.large { min-height: 48px; padding: 10px 18px; font-size: 16px; }
 .chip[aria-pressed="true"] { background: var(--brand); color: #fff; }
+.chip.indigo[aria-pressed="true"] { background: var(--service-fill); color: #fff; }
 .chip.coral[aria-pressed="true"] { background: var(--accent); color: #fff; }
 .chip .icon { color: var(--ink-3); }
 .chip.fav .icon { color: var(--accent); }
 .token { display: inline-flex; align-items: center; gap: 4px; padding: 6px 6px 6px 14px; border-radius: 99px; background: var(--brand-soft); color: var(--brand-ink); font-weight: 650; font-size: 15px; }
 .token button { border: 0; background: none; color: inherit; width: 30px; height: 30px; display: grid; place-items: center; border-radius: 50%; }
+
+/* One choice out of a few (service in the case form, filter in the case list). */
+.segmented { display: flex; gap: 2px; padding: 3px; border-radius: 12px; background: var(--surface-2); }
+.segmented button { flex: 1; min-height: 40px; padding: 6px 10px; border: 0; border-radius: 9px; background: none; font-size: 15px; font-weight: 650; color: var(--ink-2); }
+.segmented button[aria-pressed="true"] { background: var(--surface); color: var(--ink); box-shadow: 0 1px 3px rgba(16, 32, 30, .18); }
+@media (prefers-color-scheme: dark) { .segmented button[aria-pressed="true"] { background: var(--border-strong); } }
+/* A case done on another service. */
+.service-tag { display: inline-block; margin: 3px 0; padding: 2px 9px; border-radius: 99px; background: var(--service-soft); color: var(--service-ink); font-size: 12.5px; font-weight: 700; }
 
 /* ---------- Task rows ---------- */
 .tasklist { display: flex; flex-direction: column; }
