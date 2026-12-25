@@ -25,7 +25,7 @@ let rerenderView = null;
 function usageMaps() {
   const m = { procedures: new Map(), categories: new Map(), tasks: new Map(), approaches: new Map(), roles: new Map(), attendings: new Map(), attendingNames: new Map(), fields: new Map() };
   const inc = (map, k) => k && map.set(k, (map.get(k) || 0) + 1);
-  for (const c of state.cases) {
+  for (const c of [...state.cases, ...state.offCases]) {
     c.procedureIds.forEach((id) => inc(m.procedures, id));
     c.categoryIds.forEach((id) => inc(m.categories, id));
     c.tasks.forEach((t) => inc(m.tasks, t.task_id));

@@ -33,7 +33,8 @@ export const state = {
   sites: [],
   config: null,           // { categories, procedures, ... } + maps
   members: [],            // member_activity rows for the program
-  cases: [],              // enriched cases for the program
+  cases: [],              // enriched cases for the program (its own service only)
+  offCases: [],           // enriched cases its residents did on other services, counted apart
   invitations: [],
   achievements: [],       // major achievement unlocks in the program, newest first
 };
@@ -59,7 +60,7 @@ export async function loadIdentity() {
   const [profiles, memberships, programs, sites] = await Promise.all([
     sb.from('profiles').select('id,email,full_name,is_admin').eq('id', uid),
     sb.from('program_members').select('program_id,role,pgy_year,active').eq('user_id', uid),
-    sb.from('programs').select('id,slug,name,name_fr,status,sort_order,hidden').order('sort_order').order('name'),
+    sb.from('programs').select('id,slug,name,name_fr,status,sort_order,hidden,service_name').order('sort_order').order('name'),
     sb.from('sites').select('*').order('sort_order'),
   ]);
   state.profile = check(profiles)[0] || { id: uid, email: state.session.user.email, is_admin: false };
@@ -87,9 +88,23 @@ export async function loadConfig(pid = state.program.id) {
   cfg.byId = {};
   for (const key of Object.keys(CONFIG_TABLES)) cfg.byId[key] = new Map(cfg[key].map((r) => [r.id, r]));
   cfg.byId.sites = new Map(state.sites.map((s) => [s.id, s]));
+  await addOffServices(cfg, pid);
   state.config = cfg;
-  if (state.cases.length) enrichCases(state.cases);
+  enrichCases(state.cases);
+  enrichCases(state.offCases);
   return cfg;
+}
+
+/** The other services residents can log on, and the names of the procedures on them.
+ *  Those join the id lookups only, so they never show in this program's own lists. */
+async function addOffServices(cfg, pid) {
+  cfg.offServices = (await fetchAll(() => sb.from('off_service_options').select('*').eq('program_id', pid).order('id'))).sort(byOrder);
+  if (!cfg.offServices.length) return;
+  const sources = [...new Set(cfg.offServices.map((o) => o.source_program_id))];
+  const [cats, procs] = await Promise.all(['procedure_categories', 'procedures'].map((table) =>
+    fetchAll(() => sb.from(table).select('*').in('program_id', sources).order('id'))));
+  for (const c of cats) cfg.byId.categories.set(c.id, c);
+  for (const p of procs) cfg.byId.procedures.set(p.id, p);
 }
 
 export async function loadMembers(pid = state.program.id) {
@@ -109,11 +124,13 @@ export async function loadAchievements(pid = state.program.id) {
 
 export async function loadCases(pid = state.program.id) {
   const rows = await fetchAll(() => sb.from('cases')
-    .select('id,resident_id,case_date,created_at,site_id,attending_id,attending_name,urgency,approach_id,role_id,field_values,' +
+    .select('id,resident_id,case_date,created_at,site_id,attending_id,attending_name,urgency,approach_id,role_id,off_service_id,field_values,' +
             'case_procedures(procedure_id,detail),case_tasks(task_id,count)')
     .eq('program_id', pid).eq('deleted', false)
     .order('case_date', { ascending: false }).order('id'));
-  state.cases = enrichCases(rows);
+  enrichCases(rows);
+  state.cases = rows.filter((c) => !c.off_service_id);
+  state.offCases = rows.filter((c) => c.off_service_id);
 }
 
 /** Adds derived fields used by every view: procedure ids, category ids, task counts. */
@@ -133,6 +150,7 @@ function enrichCases(rows) {
 export async function loadProgram(program) {
   state.program = program;
   state.cases = [];
+  state.offCases = [];
   await loadConfig(program.id);
   await Promise.all([loadMembers(program.id), loadCases(program.id), loadInvitations(program.id),
     loadAchievements(program.id)]);

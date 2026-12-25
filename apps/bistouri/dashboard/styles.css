@@ -23,6 +23,8 @@
   --accent: #f9735b;         /* coral: highlights, never body text */
   --accent-soft: #fdebe6;
   --accent-ink: #b8432d;
+  --service-ink: #3f41b5;
+  --service-soft: #ecedfd;
 
   --chart-1: #0f766e;
   --chart-1-hover: #0b5e58;
@@ -64,6 +66,8 @@
     --accent: #f9735b;
     --accent-soft: #3a211b;
     --accent-ink: #ff9a85;
+    --service-ink: #b0b3ff;
+    --service-soft: #2e2e5c;
 
     --chart-1: #3fb2a5;
     --chart-1-hover: #6ccabe;
@@ -252,6 +256,9 @@ table.table { width: 100%; border-collapse: collapse; font-size: 14px; }
 .badge.warn { background: var(--warn-soft); color: var(--warn); }
 .badge.bad { background: var(--bad-soft); color: var(--bad); }
 .badge.brand { background: var(--brand-soft); color: var(--brand-ink); }
+.badge.service { background: var(--service-soft); color: var(--service-ink); }
+.off-service { color: var(--service-ink); }
+.off-service.muted { color: var(--ink-3); }
 .badge.outline { background: transparent; border-color: var(--border-strong); }
 .badge.plain { text-transform: none; }
 
