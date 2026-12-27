@@ -6,7 +6,8 @@ import { today, addDays } from '../shared/util.js';
 export function emptyRef(programId = null) {
   return {
     programId, sites: [], categories: [], procedures: [], tasks: [], taskSections: [], approaches: [],
-    roles: [], attendings: [], fields: [], targets: [], epas: [], epaUrl: null, pgyStages: null, fetchedAt: null,
+    roles: [], attendings: [], fields: [], targets: [], epas: [], epaUrl: null, pgyStages: null,
+    offServices: [], serviceName: null, fetchedAt: null,
   };
 }
 
@@ -15,7 +16,9 @@ export function emptyRef(programId = null) {
 // ---------------------------------------------------------------------------
 
 const find = (list, id) => (id ? list.find((x) => x.id === id) : null);
-export const procedure = (ref, id) => find(ref.procedures, id);
+/** Looks in the program's own list first, then in the other services' lists. */
+export const procedure = (ref, id) => find(ref.procedures, id)
+  ?? (ref.offServices || []).reduce((hit, s) => hit ?? find(s.procedures, id), null);
 export const procedureName = (ref, id) => procedure(ref, id)?.name ?? null;
 /** "Other congenital procedure (Damus-Kaye-Stansel)" when the resident described it. */
 export function procedureLabel(ref, id, detail) {
@@ -37,6 +40,31 @@ export const DETAIL_LIMIT = 100;
 export const nameIn = (list, id) => find(list, id)?.name ?? null;
 export const categoryOf = (ref, procId) => procedure(ref, procId)?.category_id ?? null;
 export const siteShort = (site) => (site ? (site.short_name?.trim() ? site.short_name : site.name) : '');
+
+// ---------------------------------------------------------------------------
+// Off service: cases done on another service (vascular, general…). A program with
+// no services listed doesn't use this. As ReferenceData in the iPhone app.
+// ---------------------------------------------------------------------------
+
+export const activeOffServices = (ref) => (ref.offServices || []).filter((s) => s.active);
+export const offService = (ref, id) => find(ref.offServices || [], id) ?? null;
+/** "Vascular" for an off-service case, null for one of the program's own. */
+export const offServiceName = (ref, id) => (id ? offService(ref, id)?.name ?? 'Off service' : null);
+/** The program's own service, for labels next to "Off service": "Cardiac". */
+export const homeServiceName = (ref, programName) =>
+  ref.serviceName || (programName || '').replace(/ surgery/i, '') || 'My program';
+/** These lists with one service's procedures only, for picking procedures. */
+export function listsForService(ref, id) {
+  const s = id ? offService(ref, id) : null;
+  return { ...ref, offServices: [], ...(id ? { categories: s?.categories || [], procedures: s?.procedures || [] } : {}) };
+}
+/** "Other": one procedure that asks for text, so the resident types instead of picking. */
+export function typedProcedure(ref, id) {
+  const list = offService(ref, id)?.procedures || [];
+  return list.length === 1 && list[0].asks_detail ? list[0] : null;
+}
+export const categoryName = (ref, id) => nameIn(ref.categories, id)
+  ?? (ref.offServices || []).reduce((hit, s) => hit ?? nameIn(s.categories, id), null);
 
 export function procedureIdsInCategory(ref, catId) {
   return new Set(ref.procedures.filter((p) => p.category_id === catId).map((p) => p.id));
@@ -154,8 +182,20 @@ function weekStart(iso) {
   return addDays(iso, -((weekday + 6) % 7));
 }
 
-export function caseStats(ref, cases) {
+const roleCounts = (ref, cases) => {
+  const out = ref.roles.map((r) => ({ name: r.name, count: cases.filter((c) => c.role_id === r.id).length })).filter((r) => r.count > 0);
+  const noRole = cases.filter((c) => !c.role_id).length;
+  if (noRole) out.push({ name: 'No role', count: noRole });
+  return out;
+};
+
+/** Everything counts the program's own cases, except `offService` and the week streak. */
+export function caseStats(ref, all) {
   const t = today();
+  const cases = all.filter((c) => !c.off_service_id);
+  const away = all.filter((c) => c.off_service_id);
+  const byService = new Map((ref.offServices || []).map((s) => [s.name, 0]));
+  for (const c of away) { const n = offServiceName(ref, c.off_service_id); byService.set(n, (byService.get(n) || 0) + 1); }
   const primary = primaryRoleId(ref);
   const targets = ref.targets.map((tg) => {
     const count = targetCount(ref, tg, cases);
@@ -166,16 +206,14 @@ export function caseStats(ref, cases) {
     const procs = procedureIdsInCategory(ref, cat.id);
     return { name: cat.name, count: cases.filter((c) => c.procedure_ids.some((p) => procs.has(p))).length };
   }).filter((r) => r.count > 0);
-  const byRole = ref.roles.map((r) => ({ name: r.name, count: cases.filter((c) => c.role_id === r.id).length })).filter((r) => r.count > 0);
-  const noRole = cases.filter((c) => !c.role_id).length;
-  if (noRole) byRole.push({ name: 'No role', count: noRole });
+  const byRole = roleCounts(ref, cases);
   const taskTotals = new Map();
   for (const c of cases) for (const k of c.tasks) taskTotals.set(k.task_id, (taskTotals.get(k.task_id) || 0) + k.count);
   const topTasks = [...taskTotals].map(([id, count]) => ({ name: nameIn(ref.tasks, id), count }))
     .filter((r) => r.name).sort((a, b) => b.count - a.count).slice(0, 8);
 
-  // Consecutive weeks (ending this week or last week) with at least one case.
-  const weeks = new Set(cases.map((c) => weekStart(c.case_date)));
+  // Consecutive weeks (ending this week or last week) with at least one case, on any service.
+  const weeks = new Set(all.map((c) => weekStart(c.case_date)));
   const thisWeek = weekStart(t);
   let cursor = weeks.has(thisWeek) ? thisWeek : addDays(thisWeek, -7);
   let streak = 0;
@@ -187,6 +225,10 @@ export function caseStats(ref, cases) {
     asPrimary: primary ? cases.filter((c) => c.role_id === primary).length : 0,
     weekStreak: streak,
     targets, byCategory, byRole, topTasks,
+    offService: {
+      total: away.length, byRole: roleCounts(ref, away),
+      byService: [...byService].map(([name, count]) => ({ name, count })).filter((r) => r.count > 0),
+    },
   };
 }
 
@@ -200,7 +242,7 @@ function engineCase(c) {
     case_date: c.case_date, created_at: c.created_at, role_id: c.role_id, site_id: c.site_id,
     attending_id: c.attending_id, attending_name: c.attending_name ? c.attending_name.trim().toLowerCase() : null,
     approach_id: c.approach_id, urgency: c.urgency, procedureIds: c.procedure_ids, tasks: c.tasks,
-    field_values: c.field_values || {},
+    field_values: c.field_values || {}, off_service_id: c.off_service_id || null,
   };
 }
 

@@ -4,7 +4,7 @@
 //
 // VERSION is replaced with the git commit by scripts/deploy_log.sh, so every
 // deploy installs a fresh cache and removes the old one.
-const VERSION = '5f86247';
+const VERSION = 'd2ad86c';
 const CACHE = `bistouri-log-${VERSION}`;
 
 const SHELL = [

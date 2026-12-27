@@ -4,7 +4,7 @@
 // director's file line up. Built from the cases on this device, so it works offline.
 import { toCSV, downloadText, today, pgyLabel, FELLOW } from '../shared/util.js';
 import { state, referenceFor } from './data.js';
-import { nameIn, procedureLabel, categoryOf, siteShort } from './ref.js';
+import { nameIn, procedureLabel, categoryOf, categoryName, siteShort, offServiceName, homeServiceName } from './ref.js';
 
 /** Numbers stay bare so spreadsheets can sum them; yes/no and lists read as words. */
 function cell(v) {
@@ -38,7 +38,11 @@ export function caseCSV(programId = state.activeProgramId, ref = state.ref) {
   const extraKeys = [...new Set(cases.flatMap((c) => Object.keys(c.field_values || {})))].filter((k) => !known.has(k)).sort();
   const taskOrder = new Map(ref.tasks.map((t) => [t.id, t.sort_order]));
 
-  const header = ['Date', 'Resident', 'Email', 'PGY', 'Program', 'Site', 'Attending', 'Urgency', 'Role',
+  // Only programs that log other services get the "Service" column.
+  const withService = !!ref.offServices?.length;
+  const home = homeServiceName(ref, program?.name);
+
+  const header = ['Date', 'Resident', 'Email', 'PGY', 'Program', ...(withService ? ['Service'] : []), 'Site', 'Attending', 'Urgency', 'Role',
     'Approach', 'Categories', 'Procedures', 'Procedural tasks',
     ...fields.map((f) => (f.unit != null ? `${f.label} (${f.unit})` : f.label)), ...extraKeys];
 
@@ -51,12 +55,13 @@ export function caseCSV(programId = state.activeProgramId, ref = state.ref) {
     const values = c.field_values || {};
     return [
       c.case_date, resident, email, pgy === FELLOW ? pgyLabel(FELLOW) : pgy ? String(pgy) : '', program?.name ?? '',
+      ...(withService ? [offServiceName(ref, c.off_service_id) ?? home] : []),
       siteShort(ref.sites.find((s) => s.id === c.site_id)),
       nameIn(ref.attendings, c.attending_id) ?? c.attending_name ?? '',
       c.urgency ? c.urgency[0].toUpperCase() + c.urgency.slice(1) : '',
       c.role_id ? (nameIn(ref.roles, c.role_id) ?? 'Role not recorded') : '',
       nameIn(ref.approaches, c.approach_id) ?? '',
-      categories.map((id) => nameIn(ref.categories, id)).filter(Boolean).join('; '),
+      categories.map((id) => categoryName(ref, id)).filter(Boolean).join('; '),
       c.procedure_ids.map((p) => procedureLabel(ref, p, c.procedure_details?.[p]) ?? 'Unknown procedure').join('; '),
       tasks.join('; '),
       ...fields.map((f) => cell(values[f.key])),

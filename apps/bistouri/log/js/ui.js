@@ -41,6 +41,7 @@ const ICONS = {
   help: 'M12 22a10 10 0 1 0 0-20 10 10 0 0 0 0 20zM9.1 9a3 3 0 0 1 5.8 1c0 2-3 3-3 3M12 17h.01',
   masks: 'M2 4h9v6a4.5 4.5 0 0 1-9 0zM13 10h9v6a4.5 4.5 0 0 1-9 0zM5 8h.01M8 8h.01M16 14h.01M19 14h.01',
   sparkles: 'M12 3l1.9 5.1L19 10l-5.1 1.9L12 17l-1.9-5.1L5 10l5.1-1.9zM19 15l.8 2.2L22 18l-2.2.8L19 21l-.8-2.2L16 18l2.2-.8z',
+  swap: 'M17 2l4 4-4 4M3 6h18M7 22l-4-4 4-4M21 18H3',
   plusCircle: 'M12 22a10 10 0 1 0 0-20 10 10 0 0 0 0 20zM12 8v8M8 12h8',
 };
 
@@ -65,6 +66,17 @@ export function chip(label, selected, onclick, { large = false, tint = '', iconN
   return h('button', {
     type: 'button', class: `chip ${large ? 'large' : ''} ${tint} ${cls}`, 'aria-pressed': selected ? 'true' : 'false', onclick,
   }, iconName ? icon(iconName, 15) : null, label);
+}
+
+/** One choice out of a few, side by side. options: [{ value, label }]. */
+export function segmented(label, options, value, onchange) {
+  const el = h('div', { class: 'segmented', role: 'group', 'aria-label': label });
+  const draw = (current) => el.replaceChildren(...options.map((o) => h('button', {
+    type: 'button', 'aria-pressed': o.value === current ? 'true' : 'false', dataset: { value: String(o.value) },
+    onclick: () => { if (o.value === current) return; draw(o.value); onchange(o.value); },
+  }, o.label)));
+  draw(value);
+  return el;
 }
 
 export function toggleSwitch(checked, onchange, label) {

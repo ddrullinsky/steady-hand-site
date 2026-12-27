@@ -2,29 +2,38 @@
 // the waiting-to-sync banner, and the Log case / Repeat bar. A row opens the case
 // for editing; its ⋯ menu offers Edit, Duplicate and Delete (the app's swipes).
 import { h, clear, logo, confirmDialog } from '../../shared/util.js';
-import { state, programCases, pushPending, softDeleteCase } from '../data.js';
-import { procedureLabels, nameIn, siteShort, urgencyLabel, attendingName, procedureIdsInCategory } from '../ref.js';
-import { icon, actionSheet, navigate, openSheet, syncValue } from '../ui.js';
+import { state, programCases, activeProgram, pushPending, softDeleteCase } from '../data.js';
+import { procedureLabels, nameIn, siteShort, urgencyLabel, attendingName, procedureIdsInCategory, offServiceName, homeServiceName } from '../ref.js';
+import { icon, segmented, actionSheet, navigate, openSheet, syncValue } from '../ui.js';
 import { epaCard } from './caseForm.js';
 
 const MONTHS = ['January', 'February', 'March', 'April', 'May', 'June', 'July', 'August', 'September', 'October', 'November', 'December'];
 const WEEKDAYS = ['Sun', 'Mon', 'Tue', 'Wed', 'Thu', 'Fri', 'Sat'];
 
 // Search and filters survive re-renders while the tab is open.
-const view = { search: '', roleFilter: '', categoryFilter: '', showFilters: false };
+const view = { search: '', roleFilter: '', categoryFilter: '', service: 'all', showFilters: false };
 
 export function renderCases(root) {
   const ref = state.ref;
   const all = programCases().sort((a, b) => b.case_date.localeCompare(a.case_date) || String(b.created_at).localeCompare(String(a.created_at)));
   const listBox = h('div');
+  // Only once there is something to tell apart.
+  const showsServices = all.some((c) => c.off_service_id);
+  const serviceFilter = showsServices ? segmented('Service', [
+    { value: 'all', label: 'All' },
+    { value: 'home', label: homeServiceName(ref, activeProgram()?.name) },
+    { value: 'off', label: 'Off service' },
+  ], view.service, (v) => { view.service = v; drawList(); }) : null;
 
   function filtered() {
     const q = view.search.trim().toLowerCase();
     const catProcs = view.categoryFilter ? procedureIdsInCategory(ref, view.categoryFilter) : null;
     return all.filter((c) => {
+      if (showsServices && view.service !== 'all' && !!c.off_service_id !== (view.service === 'off')) return false;
       if (view.roleFilter && c.role_id !== view.roleFilter) return false;
       if (catProcs && !c.procedure_ids.some((p) => catProcs.has(p))) return false;
       if (!q) return true;
+      if ((offServiceName(ref, c.off_service_id) || '').toLowerCase().includes(q)) return true;
       if (procedureLabels(ref, c).some((n) => n.toLowerCase().includes(q))) return true;
       return attendingName(ref, c).toLowerCase().includes(q);
     });
@@ -64,6 +73,7 @@ export function renderCases(root) {
         h('span', { class: 'daytile' }, h('b', null, String(d)), h('span', null, WEEKDAYS[new Date(y, m - 1, d).getDay()])),
         h('span', { class: 'grow' },
           h('div', { class: 'case-title' }, names.length ? names.join(' + ') : 'Case'),
+          c.off_service_id ? h('span', { class: 'service-tag' }, offServiceName(ref, c.off_service_id)) : null,
           h('div', { class: 'case-detail' }, details(c)))),
       c.needs_sync ? h('span', {
         class: `case-sync ${c.last_sync_error ? 'err' : ''}`, title: 'Not synced yet', 'aria-label': 'Not synced yet', style: { paddingTop: '8px' },
@@ -134,7 +144,7 @@ export function renderCases(root) {
   const lastLogged = all.reduce((best, c) => (!best || String(c.created_at) > String(best.created_at) ? c : best), null);
   drawList();
   clear(root).append(
-    h('div', { class: 'content stack' }, banner, search, filters, listBox),
+    h('div', { class: 'content stack' }, banner, search, serviceFilter, filters, listBox),
     h('div', { class: 'actionbar' }, h('div', { class: 'inner' },
       h('button', { type: 'button', class: 'btn btn-primary btn-log', id: 'log-case', onclick: () => navigate('#/case/new') }, icon('plus', 22), 'Log case'),
       lastLogged ? h('button', {

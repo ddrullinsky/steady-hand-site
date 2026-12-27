@@ -8,7 +8,7 @@ import {
 import {
   casesByResident, inRange, activeTargets, targetCount, targetTitle, targetDetail, roleOrder, roleName,
   categoryName, taskName, taskTotals, siteName, attendingName, approachName, displayFields,
-  fieldValueText, urgencyLabel, tasksText, proceduresText,
+  fieldValueText, urgencyLabel, tasksText, proceduresText, usesOffService, homeServiceName, serviceName,
 } from '../stats.js';
 import { barChart } from '../charts.js';
 import { exportCasesCSV } from '../export.js';
@@ -49,9 +49,13 @@ export function render(main, { args, rerender }) {
     return;
   }
   const allCases = (casesByResident().get(uid) || []).slice().sort((a, b) => b.case_date.localeCompare(a.case_date));
-  const firstCase = allCases.length ? allCases[allCases.length - 1].case_date : today();
+  // Cases on other services: listed and exported, never counted in totals or targets.
+  const allOff = casesByResident(state.offCases).get(uid) || [];
+  const firstCase = [...allCases, ...allOff].reduce((min, c) => (c.case_date < min ? c.case_date : min), today());
   if (range.preset !== 'custom' || !range.from) applyPreset(range.preset === 'custom' ? 'all' : range.preset, firstCase);
   const cases = inRange(allCases, range.from, range.to);
+  const off = inRange(allOff, range.from, range.to);
+  const listed = [...cases, ...off].sort((a, b) => b.case_date.localeCompare(a.case_date));
   const cumulative = inRange(allCases, null, range.to);
   const name = personName(m);
   const roles = [...state.config.roles].sort(byOrder);
@@ -82,8 +86,8 @@ export function render(main, { args, rerender }) {
           h('span', null, 'Last case ', h('strong', null, m.last_case_date ? relDays(m.last_case_date) : 'never'))))),
     h('div', { class: 'toolbar' },
       h('button', {
-        class: 'btn', disabled: !cases.length,
-        onclick: () => { const n = exportCasesCSV(cases, `${name}-cases-${range.from}-to-${range.to}`, { dated: false }); toast(`Exported ${n} cases`); },
+        class: 'btn', disabled: !listed.length,
+        onclick: () => { const n = exportCasesCSV(listed, `${name}-cases-${range.from}-to-${range.to}`, { dated: false }); toast(`Exported ${n} cases`); },
       }, icon('download'), 'Export CSV'),
       h('button', { class: 'btn btn-primary', onclick: () => window.print() }, icon('print'), 'Print report'))));
 
@@ -112,7 +116,7 @@ export function render(main, { args, rerender }) {
   const topRoleCount = topRole ? cases.filter((c) => c.role_id === topRole.id).length : 0;
   const cats = new Set(cases.flatMap((c) => c.categoryIds));
   main.append(h('div', { class: 'tiles' },
-    tileEl('Cases in period', fmtNum(cases.length), `${fmtNum(allCases.length)} all time`),
+    tileEl(usesOffService() ? `${homeServiceName()} cases in period` : 'Cases in period', fmtNum(cases.length), `${fmtNum(allCases.length)} all time`),
     tileEl(topRole ? `As ${topRole.name.toLowerCase()}` : 'Top role', cases.length ? `${pct(topRoleCount, cases.length)}%` : '—', `${fmtNum(topRoleCount)} cases`, true),
     tileEl('Categories covered', fmtNum(cats.size), `of ${state.config.categories.filter((c) => c.active).length} in the program`),
     tileEl('This academic year', fmtNum(inRange(allCases, academicYearStart()).length), academicYearLabel(academicYearStart()))));
@@ -146,9 +150,10 @@ export function render(main, { args, rerender }) {
     tPanel.append(list);
   }
   main.append(tPanel);
-  main.append(achievementsPanel(uid, allCases, name));
+  if (allOff.length) main.append(offServicePanel(off, roles));
+  main.append(achievementsPanel(uid, [...allCases, ...allOff], name));
 
-  if (!allCases.length) {
+  if (!allCases.length && !allOff.length) {
     main.append(emptyState(`${name} has not logged any cases yet`,
       'Cases appear here as soon as they are synced from the Bistouri app. Compliance lets you send a friendly reminder.',
       h('a', { class: 'btn no-print', href: '#/compliance' }, 'Go to Compliance')));
@@ -208,15 +213,17 @@ export function render(main, { args, rerender }) {
   // ---- case list
   const fields = displayFields(cases);
   const listPanel = h('div', { class: `panel allow-break${range.printCases ? '' : ' hide-in-print'}` },
-    h('div', { class: 'panel-head' }, h('h2', null, `Cases (${cases.length})`),
+    h('div', { class: 'panel-head' }, h('h2', null, `Cases (${listed.length})`),
       h('span', { class: 'hint' }, `${fmtDate(range.from)} – ${fmtDate(range.to)}`)));
-  listPanel.append(cases.length ? h('div', { class: 'table-wrap' }, h('table', { class: 'table compact' },
+  const withService = usesOffService();
+  listPanel.append(listed.length ? h('div', { class: 'table-wrap' }, h('table', { class: 'table compact' },
     h('thead', null, h('tr', null,
-      ['Date', 'Site', 'Attending', 'Role', 'Approach', 'Procedures', 'Tasks'].map((x) => h('th', null, x)),
+      ['Date', ...(withService ? ['Service'] : []), 'Site', 'Attending', 'Role', 'Approach', 'Procedures', 'Tasks'].map((x) => h('th', null, x)),
       fields.map((f) => h('th', null, f.label)))),
-    h('tbody', null, cases.map((c) => h('tr', null,
+    h('tbody', null, listed.map((c) => h('tr', null,
       h('td', { style: { whiteSpace: 'nowrap' } }, fmtDate(c.case_date),
         c.urgency && c.urgency !== 'elective' ? h('div', null, h('span', { class: `badge ${c.urgency === 'emergent' ? 'bad' : 'warn'}` }, urgencyLabel(c.urgency))) : null),
+      withService ? h('td', null, c.off_service_id ? h('span', { class: 'badge plain service' }, serviceName(c)) : serviceName(c)) : null,
       h('td', null, siteName(c.site_id) || '—'),
       h('td', null, attendingName(c) || '—'),
       h('td', null, c.role_id ? roleName(c.role_id) : '—'),
@@ -228,6 +235,25 @@ export function render(main, { args, rerender }) {
     : emptyState('No cases in this period', 'Choose a wider period above.'));
   main.append(listPanel);
   main.append(signatures());
+}
+
+/** Cases on other services in the period, by service and role. */
+function offServicePanel(off, roles) {
+  const used = [...roles.filter((r) => off.some((c) => c.role_id === r.id)).map((r) => r.id), ...(off.some((c) => !c.role_id) ? [null] : [])];
+  const services = [...new Set(off.map((c) => c.off_service_id))]
+    .map((id) => off.filter((c) => c.off_service_id === id)).sort((a, b) => b.length - a.length);
+  const row = (label, list, strong) => h('tr', null, h('td', null, strong ? h('strong', null, label) : label),
+    used.map((r) => h('td', { class: 'num' }, list.filter((c) => (c.role_id || null) === r).length || h('span', { class: 'muted' }, '·'))),
+    h('td', { class: 'num' }, h('strong', null, list.length)));
+  return h('div', { class: 'panel' },
+    h('div', { class: 'panel-head' }, h('h2', null, 'Off service'),
+      h('span', { class: 'hint' }, `Cases on other services in this period. Not counted in ${homeServiceName().toLowerCase()} totals or targets.`)),
+    off.length ? h('div', { class: 'table-wrap' }, h('table', { class: 'table compact' },
+      h('thead', null, h('tr', null, h('th', null, 'Service'),
+        used.map((r) => h('th', { class: 'num' }, r ? roleName(r) : 'Not recorded')), h('th', { class: 'num' }, 'Total'))),
+      h('tbody', null, services.map((list) => row(serviceName(list[0]), list)),
+        services.length > 1 ? row('All off service', off, true) : null)))
+      : emptyState('No off-service cases in this period', null));
 }
 
 /** Major and minor achievements, worked out from the resident's cases the way

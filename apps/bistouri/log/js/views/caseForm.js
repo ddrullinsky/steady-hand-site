@@ -5,13 +5,14 @@
 // it never leaves the phone, and a web page can't promise that.
 import { h, clear, today, fmtDate, dialog, confirmDialog } from '../../shared/util.js';
 import {
-  state, programCases, activeMembership, saveLocalCase, softDeleteCase, announce, uuid,
+  state, programCases, activeMembership, activeProgram, saveLocalCase, softDeleteCase, announce, uuid,
 } from '../data.js';
 import {
   procedure, procedureName, procedureLabels, procedureSearchMatch, DETAIL_LIMIT, nameIn, categoryOf, siteShort, URGENCIES,
   proceduresByCategory, categoryChipName, epasForCase, STAGE_NAMES, newlyEarned,
+  activeOffServices, offServiceName, homeServiceName, listsForService, typedProcedure,
 } from '../ref.js';
-import { card, chip, icon, tickmark, openSheet, leave } from '../ui.js';
+import { card, chip, icon, segmented, tickmark, openSheet, leave } from '../ui.js';
 import { prefs } from '../store.js';
 
 /**
@@ -29,12 +30,13 @@ export function renderCaseForm(root, mode, { onSaved } = {}) {
   const f = {
     caseDate: today(), siteId: null, attendingText: '', otherAttending: false, roleId: null, procedureIds: [], procedureDetails: {},
     approachId: null, urgency: 'elective', taskCounts: new Map(), fieldValues: {}, numberText: {},
+    offServiceId: null, pickedByService: new Map(), prefilledAttending: null,
     attempted: false, sectionOpen: {}, showOtherEPAs: false,
   };
   const attendingOf = (c) => nameIn(ref.attendings, c.attending_id) ?? c.attending_name ?? '';
   function fill(c) {
     Object.assign(f, {
-      siteId: c.site_id, attendingText: attendingOf(c), roleId: c.role_id, procedureIds: [...c.procedure_ids],
+      offServiceId: c.off_service_id || null, siteId: c.site_id, attendingText: attendingOf(c), roleId: c.role_id, procedureIds: [...c.procedure_ids],
       procedureDetails: { ...(c.procedure_details || {}) },
       approachId: c.approach_id, urgency: c.urgency || null,
       taskCounts: new Map(c.tasks.map((t) => [t.task_id, t.count])),
@@ -47,14 +49,55 @@ export function renderCaseForm(root, mode, { onSaved } = {}) {
   }
   if (mode.kind === 'new') {
     const last = cases[0];
-    if (last) { f.siteId = last.site_id; f.attendingText = attendingOf(last); }
+    if (last) {
+      f.siteId = last.site_id;
+      f.attendingText = attendingOf(last);
+      f.prefilledAttending = f.attendingText;
+      // On a rotation, stay on that service until the resident switches back.
+      if (activeOffServices(ref).some((s) => s.id === last.off_service_id)) {
+        f.offServiceId = last.off_service_id;
+        pickTypedProcedure();
+      }
+    }
   } else {
     fill(source);
     if (editing) f.caseDate = editing.case_date;
   }
 
+  // ----- Service -----
+  /** The chosen service's procedure lists. */
+  function lists() { return listsForService(ref, f.offServiceId); }
+  /** This resident's cases on the chosen service, newest first. */
+  const serviceCases = () => cases.filter((c) => (c.off_service_id || null) === f.offServiceId);
+  /** "Other" has one procedure, so it is always picked and only its text is asked. */
+  function pickTypedProcedure() {
+    const typed = typedProcedure(ref, f.offServiceId);
+    if (typed && !f.procedureIds.length) f.procedureIds = [typed.id];
+  }
+  function switchService(id) {
+    if (id === f.offServiceId) return;
+    f.pickedByService.set(f.offServiceId, f.procedureIds);
+    f.offServiceId = id;
+    f.procedureIds = f.pickedByService.get(id) || [];
+    pickTypedProcedure();
+    // A new case's attending came from the last case: use the last one on this service.
+    if (f.attendingText === f.prefilledAttending) {
+      const last = serviceCases()[0];
+      f.attendingText = last ? attendingOf(last) : '';
+      f.prefilledAttending = f.attendingText;
+    }
+    f.otherAttending = false;
+    f.attempted = false;
+    redraw(...Object.keys(CARDS));
+  }
+  /** The service of the latest off-service case, else the program's first one. */
+  function defaultOffService() {
+    const active = activeOffServices(ref).map((s) => s.id);
+    return cases.find((c) => active.includes(c.off_service_id))?.off_service_id ?? active[0] ?? null;
+  }
+
   const favKey = `favourites.${state.user.id}.${state.activeProgramId}`;
-  const favourites = () => prefs.get(favKey, []).filter((id) => procedure(ref, id));
+  const favourites = () => prefs.get(favKey, []).filter((id) => procedure(lists(), id));
   const toggleFavourite = (id) => {
     const favs = prefs.get(favKey, []);
     prefs.set(favKey, favs.includes(id) ? favs.filter((x) => x !== id) : [...favs, id]);
@@ -81,9 +124,10 @@ export function renderCaseForm(root, mode, { onSaved } = {}) {
 
   function recentProcedureIds() {
     const seen = [];
-    for (const c of cases) {
+    const own = lists();
+    for (const c of serviceCases()) {
       for (const p of c.procedure_ids) {
-        if (!seen.includes(p) && procedure(ref, p)) { seen.push(p); if (seen.length >= 8) return seen; }
+        if (!seen.includes(p) && procedure(own, p)) { seen.push(p); if (seen.length >= 8) return seen; }
       }
     }
     return seen;
@@ -175,6 +219,7 @@ export function renderCaseForm(root, mode, { onSaved } = {}) {
   function isValid() {
     if (!f.procedureIds.length) return false;
     if (f.procedureIds.some(missingDetail)) return false;
+    if (f.offServiceId) return true; // the program's own fields don't apply
     for (const fd of ref.fields) {
       if (fd.type === 'number' && numberError(fd) && (f.numberText[fd.key] || '') !== '') return false;
       if (fd.required && isMissing(fd)) return false;
@@ -190,6 +235,20 @@ export function renderCaseForm(root, mode, { onSaved } = {}) {
   }
 
   const CARDS = {
+    service() {
+      if (!activeOffServices(ref).length && !f.offServiceId) return null;
+      const options = (ref.offServices || []).filter((s) => s.active || s.id === f.offServiceId);
+      return card('Service', 'swap',
+        segmented('Service', [
+          { value: 'home', label: homeServiceName(ref, activeProgram()?.name) },
+          { value: 'off', label: 'Off service' },
+        ], f.offServiceId ? 'off' : 'home', (v) => switchService(v === 'off' ? defaultOffService() : null)),
+        f.offServiceId ? h('div', { class: 'chips', role: 'group', 'aria-label': 'Which service' }, options.map((s) =>
+          chip(s.name, f.offServiceId === s.id, () => switchService(s.id), { tint: 'indigo' }))) : null,
+        f.offServiceId && !editing
+          ? h('p', { class: 'hint' }, `Next case starts on ${offServiceName(ref, f.offServiceId)} too, until you switch back.`) : null);
+    },
+
     when() {
       const date = h('input', {
         class: 'field', type: 'date', value: f.caseDate, max: today(), 'aria-label': 'Date', id: 'case-date',
@@ -201,13 +260,13 @@ export function renderCaseForm(root, mode, { onSaved } = {}) {
     },
 
     attending() {
-      if (!ref.attendings.length) {
-        // The program has no list yet: type the name, with suggestions from past cases.
+      if (!ref.attendings.length || f.offServiceId) {
+        // No list yet, or another service's attending: type the name, with suggestions from past cases.
         const sugg = h('div', { class: 'chips' });
         const drawSugg = () => {
           const names = [];
           const add = (n) => { n = (n || '').trim(); if (n && !names.some((x) => x.toLowerCase() === n.toLowerCase())) names.push(n); };
-          for (const c of cases.slice(0, 40)) add(attendingOf(c));
+          for (const c of serviceCases().slice(0, 40)) add(attendingOf(c));
           const q = f.attendingText.trim().toLowerCase();
           const shown = (q ? names.filter((n) => n.toLowerCase().includes(q) && n.toLowerCase() !== q) : names).slice(0, 6);
           clear(sugg).append(...shown.map((n) => chip(n, false, () => { f.attendingText = n; redraw('attending', 'epa'); })));
@@ -255,6 +314,10 @@ export function renderCaseForm(root, mode, { onSaved } = {}) {
     },
 
     procedures() {
+      const typed = typedProcedure(ref, f.offServiceId);
+      if (typed && f.procedureIds.length === 1 && f.procedureIds[0] === typed.id) {
+        return card('Procedures', 'case', detailField(typed.id, true));
+      }
       const picks = quickPicks();
       return card('Procedures', 'case',
         f.procedureIds.length
@@ -271,11 +334,11 @@ export function renderCaseForm(root, mode, { onSaved } = {}) {
           redraw('procedures', 'tasks', 'epa');
         }, { iconName: p.fav ? 'star' : 'clock', cls: p.fav ? 'fav' : '' }))) : null,
         h('button', { type: 'button', class: 'btn btn-secondary btn-block', id: 'browse-procedures', onclick: openProcedurePicker },
-          icon('search'), 'Browse all procedures'));
+          icon('search'), f.offServiceId ? `Browse all ${offServiceName(ref, f.offServiceId).toLowerCase()} procedures` : 'Browse all procedures'));
     },
 
     approach() {
-      if (!ref.approaches.length) return null;
+      if (f.offServiceId || !ref.approaches.length) return null;
       return card('Approach', 'branch', h('div', { class: 'chips', role: 'group', 'aria-label': 'Approach' }, ref.approaches.map((a) =>
         chip(a.name, f.approachId === a.id, () => { f.approachId = f.approachId === a.id ? null : a.id; redraw('approach', 'epa'); }))));
     },
@@ -286,7 +349,7 @@ export function renderCaseForm(root, mode, { onSaved } = {}) {
     },
 
     tasks() {
-      if (!ref.tasks.length) return null;
+      if (f.offServiceId || !ref.tasks.length) return null;
       const onChange = () => redraw('tasks', 'epa');
       if (!ref.taskSections.length) {
         // Programs without sections: selected tasks plus up to five frequent ones, and the full list.
@@ -321,13 +384,14 @@ export function renderCaseForm(root, mode, { onSaved } = {}) {
     },
 
     epa() {
+      if (f.offServiceId) return null;
       const { mine, others } = caseEPAs();
       if (!mine.length) return null;
       return epaCard(mine, others, f.attendingText.trim(), ref.epaUrl, f.showOtherEPAs, (v) => { f.showOtherEPAs = v; redraw('epa'); });
     },
 
     fields() {
-      if (!ref.fields.length) return null;
+      if (f.offServiceId || !ref.fields.length) return null;
       return card('Details', 'sliders', h('div', { class: 'stack' }, ref.fields.map(fieldInput)));
     },
 
@@ -392,6 +456,7 @@ export function renderCaseForm(root, mode, { onSaved } = {}) {
 
   // ----- Pickers -----
   function openProcedurePicker() {
+    const ref = lists(); // the chosen service's procedures
     openSheet((close) => {
       let query = '';
       let catId = null; // category chip; null is All
@@ -510,18 +575,19 @@ export function renderCaseForm(root, mode, { onSaved } = {}) {
     return cases.filter((c) => c.case_date === f.caseDate && c.procedure_ids.some((p) => chosen.has(p)));
   }
 
-  function detailField(id) {
+  function detailField(id, typedOnly = false) {
     const name = procedureName(ref, id) ?? 'Unknown procedure';
     const missing = f.attempted && missingDetail(id);
     return h('div', { class: 'stack', style: { gap: '4px' } },
-      h('div', { class: 'sub-head' }, name),
+      typedOnly ? null : h('div', { class: 'sub-head' }, name),
       h('input', {
         class: `field${missing ? ' invalid' : ''}`, type: 'text', value: f.procedureDetails[id] || '', maxlength: DETAIL_LIMIT,
-        placeholder: 'What was done, e.g. Damus-Kaye-Stansel', autocomplete: 'off', 'aria-label': `Describe ${name}`,
+        placeholder: f.offServiceId ? 'What was done' : 'What was done, e.g. Damus-Kaye-Stansel', autocomplete: 'off', 'aria-label': `Describe ${name}`,
         dataset: { procedureDetail: name },
         oninput: (e) => { f.procedureDetails[id] = e.target.value; },
       }),
-      h('p', { class: missing ? 'err' : 'hint' }, missing ? 'Say in a few words what was done.' : 'Procedure only. No patient details.'));
+      h('p', { class: missing ? 'err' : 'hint' }, missing ? 'Say in a few words what was done.'
+        : typedOnly ? 'Procedure name only. No patient details.' : 'Procedure only. No patient details.'));
   }
 
   async function save() {
@@ -559,7 +625,8 @@ export function renderCaseForm(root, mode, { onSaved } = {}) {
     target.case_date = f.caseDate > today() ? today() : f.caseDate;
     target.site_id = f.siteId;
     const name = f.attendingText.trim();
-    const match = ref.attendings.find((a) => a.name.toLowerCase() === name.toLowerCase());
+    target.off_service_id = f.offServiceId;
+    const match = f.offServiceId ? null : ref.attendings.find((a) => a.name.toLowerCase() === name.toLowerCase());
     target.attending_id = match ? match.id : null;
     target.attending_name = match || !name ? null : name;
     target.role_id = f.roleId;
@@ -580,6 +647,11 @@ export function renderCaseForm(root, mode, { onSaved } = {}) {
       if (n === null || Number.isNaN(n)) delete values[fd.key]; else values[fd.key] = n;
     }
     target.field_values = values;
+    if (f.offServiceId) { // only the service, date, site, attending, role, procedures and urgency
+      target.approach_id = null;
+      target.tasks = [];
+      target.field_values = {};
+    }
     target.deleted = false;
 
     await saveLocalCase(target);
@@ -588,7 +660,7 @@ export function renderCaseForm(root, mode, { onSaved } = {}) {
     const earned = newlyEarned(ref, before, after);
     const majors = earned.filter((a) => a.isMajor).map((a) => a.id);
     if (majors.length) announce(majors, target.program_id);
-    const { mine, others } = caseEPAs();
+    const { mine, others } = f.offServiceId ? { mine: [], others: [] } : caseEPAs();
     await leave();
     onSaved?.({ savedCase: target, epas: { mine, others }, attending: name, earned, edited: !!editing });
   }
@@ -605,7 +677,7 @@ export function renderCaseForm(root, mode, { onSaved } = {}) {
       body,
       h('div', { class: 'savebar' }, h('div', { class: 'inner' },
         h('button', { type: 'button', class: 'btn btn-primary btn-block', id: 'save-case', onclick: save }, icon('check', 20), isEditing ? 'Save changes' : 'Save case')))));
-    clear(body).append(...['when', 'attending', 'role', 'procedures', 'approach', 'urgency', 'tasks', 'epa', 'fields', 'actions'].map(slot));
+    clear(body).append(...['service', 'when', 'attending', 'role', 'procedures', 'approach', 'urgency', 'tasks', 'epa', 'fields', 'actions'].map(slot));
     redraw(...Object.keys(CARDS));
   }
   draw();

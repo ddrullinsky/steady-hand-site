@@ -8,7 +8,7 @@ import {
 } from '../util.js';
 import {
   casesByResident, inRange, activeTargets, targetCount, roleOrder, roleName, siteName, attendingName,
-  urgencyLabel, pgyGroups,
+  urgencyLabel, pgyGroups, usesOffService,
 } from '../stats.js';
 import { barChart } from '../charts.js';
 
@@ -191,6 +191,7 @@ export function render(main, { rerender }) {
   // ---- per resident, with targets (cumulative to the end of the period)
   const targets = activeTargets();
   const allByRes = casesByResident(inRange(allCases, null, range.to));
+  const offByRes = casesByResident(inRange(state.offCases, range.from, range.to));
   const sortedRes = [...res].sort((a, b) => (a.pgy_year || 99) - (b.pgy_year || 99) || personName(a).localeCompare(personName(b)));
   main.append(h('div', { class: `panel allow-break${range.perResident ? '' : ' hide-in-print'}` },
     h('div', { class: 'panel-head' }, h('h2', null, 'Residents'),
@@ -200,6 +201,7 @@ export function render(main, { rerender }) {
         h('th', { class: 'num' }, 'Cases in period'),
         topRole ? h('th', { class: 'num' }, `As ${topRole.name.toLowerCase()}`) : null,
         h('th', { class: 'num' }, 'All time to period end'),
+        usesOffService() ? h('th', { class: 'num', title: 'Cases on other services in the period, not counted anywhere else in this report' }, 'Off service in period') : null,
         targets.length ? h('th', { class: 'num' }, 'Targets met') : null)),
       h('tbody', null, sortedRes.map((m) => {
         const inPeriod = byRes.get(m.user_id) || [];
@@ -211,6 +213,7 @@ export function render(main, { rerender }) {
           h('td', { class: 'num' }, fmtNum(inPeriod.length)),
           topRole ? h('td', { class: 'num' }, fmtNum(inPeriod.filter((c) => c.role_id === topRole.id).length)) : null,
           h('td', { class: 'num' }, fmtNum(cumulative.length)),
+          usesOffService() ? h('td', { class: 'num' }, fmtNum((offByRes.get(m.user_id) || []).length)) : null,
           targets.length ? h('td', { class: 'num' }, `${met} / ${targets.length}`) : null);
       }))))));
 

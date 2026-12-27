@@ -78,6 +78,18 @@ export function proceduresText(c, sep = '; ') {
 }
 
 // ---------------------------------------------------------------------------
+// Off service: cases done on another service. Kept out of every total, target and
+// median here; views show them separately.
+// ---------------------------------------------------------------------------
+
+export const usesOffService = () => state.config.offServices.length > 0;
+/** The program's own service, e.g. "Cardiac". */
+export const homeServiceName = () => state.program.service_name || state.program.name.replace(/ surgery/i, '');
+/** "Vascular" for an off-service case, otherwise the program's own service. */
+export const serviceName = (c) => (c.off_service_id
+  ? state.config.offServices.find((o) => o.id === c.off_service_id)?.name || 'Off service' : homeServiceName());
+
+// ---------------------------------------------------------------------------
 // Targets
 // ---------------------------------------------------------------------------
 
